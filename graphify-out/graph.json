@@ -183,7 +183,7 @@
       "file_type": "code",
       "norm_label": "demoexperiencewrapperprops",
       "source_file": "src/components/demo/DemoExperienceWrapper.tsx",
-      "source_location": "L20"
+      "source_location": "L12"
     },
     {
       "id": "src_components_portal_contatosection_contatosectionprops",
@@ -6085,7 +6085,7 @@
       "file_type": "code",
       "norm_label": "demoexperiencewrapper()",
       "source_file": "src/components/demo/DemoExperienceWrapper.tsx",
-      "source_location": "L24"
+      "source_location": "L16"
     },
     {
       "id": "src_components_portal_portalnavbar_portalnavbar",
@@ -71860,7 +71860,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/demo/DemoExperienceWrapper.tsx",
-      "source_location": "L20",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -71871,7 +71871,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/demo/DemoExperienceWrapper.tsx",
-      "source_location": "L24",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -82191,5 +82191,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "55b50e167e13af7837d060d1634ee69cd6eb4bcf"
+  "built_at_commit": "1a87950e3b575c6a7e9b4360946b570689b899b0"
 }

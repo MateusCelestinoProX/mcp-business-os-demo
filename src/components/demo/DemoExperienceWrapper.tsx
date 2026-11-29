@@ -3,18 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
-  Sparkles,
-  Crown,
-  ShieldCheck,
   ArrowRight,
-  RefreshCw,
-  ShoppingBag,
-  Users,
-  Layers,
+  RotateCcw,
   ChevronUp,
   ChevronDown,
-  ExternalLink,
-  Lock,
 } from 'lucide-react';
 
 interface DemoExperienceWrapperProps {
@@ -24,21 +16,10 @@ interface DemoExperienceWrapperProps {
 export function DemoExperienceWrapper({ children }: DemoExperienceWrapperProps) {
   const [introState, setIntroState] = useState<'showing' | 'transitioning' | 'completed'>('showing');
   const [progress, setProgress] = useState(0);
-  const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [isWidgetExpanded, setIsWidgetExpanded] = useState(false);
 
-  const steps = [
-    'Carregando kernel do Business OS e shaders WebGL...',
-    'Aplicando ambiente seguro e dados mock de demonstração...',
-    'Concedendo credenciais de Super Administrador (Admin Demo)...',
-    'Todos os subsistemas operacionais. Revelando interface...',
-  ];
-
   useEffect(() => {
-    // Verifica se já viu a intro nesta sessão do navegador
     const alreadySeen = typeof window !== 'undefined' ? sessionStorage.getItem('mcp_demo_intro_seen') : null;
-    
-    // Se for rota direta de admin, login ou midias, acelera ou respeita navegação
     const isDirectSubroute = typeof window !== 'undefined' && 
       (window.location.pathname.startsWith('/admin') || window.location.pathname.includes('/login'));
 
@@ -54,19 +35,14 @@ export function DemoExperienceWrapper({ children }: DemoExperienceWrapperProps) 
         currentProgress = 100;
         clearInterval(interval);
         setProgress(100);
-        setCurrentStepIndex(steps.length - 1);
 
-        // Dispara transição suave após atingir 100%
         setTimeout(() => {
           triggerLayoutReveal();
-        }, 350);
+        }, 500);
       } else {
         setProgress(Math.floor(currentProgress));
-        if (currentProgress > 75) setCurrentStepIndex(3);
-        else if (currentProgress > 45) setCurrentStepIndex(2);
-        else if (currentProgress > 15) setCurrentStepIndex(1);
       }
-    }, 45);
+    }, 35);
 
     return () => clearInterval(interval);
   }, []);
@@ -78,163 +54,146 @@ export function DemoExperienceWrapper({ children }: DemoExperienceWrapperProps) 
     }
     setTimeout(() => {
       setIntroState('completed');
-    }, 750);
+    }, 600);
   };
 
   const handleReplayIntro = () => {
     setProgress(0);
-    setCurrentStepIndex(0);
     setIntroState('showing');
     let currentProgress = 0;
     const interval = setInterval(() => {
-      currentProgress += 3.5;
+      currentProgress += 3;
       if (currentProgress >= 100) {
         currentProgress = 100;
         clearInterval(interval);
         setProgress(100);
-        setCurrentStepIndex(steps.length - 1);
         setTimeout(() => {
           triggerLayoutReveal();
-        }, 300);
+        }, 400);
       } else {
         setProgress(Math.floor(currentProgress));
-        if (currentProgress > 75) setCurrentStepIndex(3);
-        else if (currentProgress > 45) setCurrentStepIndex(2);
-        else if (currentProgress > 15) setCurrentStepIndex(1);
       }
-    }, 40);
+    }, 30);
   };
 
   return (
     <>
-      {/* TELA BASE E APRESENTAÇÃO INICIAL CINEMATOGRÁFICA (DEMO INTRO SHOWCASE) */}
+      {/* Intro Glassmorphism Overlay */}
       {introState !== 'completed' && (
         <div
-          className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#030305] text-white px-4 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center px-4 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             introState === 'transitioning'
-              ? 'opacity-0 scale-105 pointer-events-none blur-md'
+              ? 'opacity-0 scale-[0.98] pointer-events-none blur-sm'
               : 'opacity-100 scale-100'
           }`}
+          style={{ background: 'transparent' }}
         >
-          {/* Luzes e Efeitos de Fundo */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-600/15 rounded-full blur-[140px] pointer-events-none" />
-          <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
-
-          {/* Grid de Linhas Sutis */}
-          <div className="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-40" />
-
-          <div className="relative z-10 max-w-lg w-full text-center space-y-6">
-            {/* Badge de Demonstração */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/70 border border-red-500/40 text-[11px] font-mono font-bold text-red-300 shadow-[0_0_20px_rgba(255,7,58,0.25)] animate-pulse">
-              <span className="w-2 h-2 rounded-full bg-[#ff073a] shadow-[0_0_8px_#ff073a]" />
-              <span>SOFTWARE DEMO EXPERIENCE // v2.5</span>
-            </div>
-
-            {/* Logotipo com Brilho e Efeito Espelho */}
-            <div className="relative w-20 h-20 mx-auto">
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-red-600 via-amber-500 to-red-600 blur-lg opacity-60 animate-pulse" />
-              <div className="relative w-full h-full rounded-2xl bg-[#090305] border border-white/20 p-2.5 flex items-center justify-center shadow-2xl overflow-hidden">
-                <img
-                  src="/assets/site_icon.webp"
-                  alt="MCP Business OS"
-                  className="w-full h-full object-cover rounded-xl"
-                />
+          {/* Box Exclusivamente Vidro / Pure Glassmorphism */}
+          <div
+            className="relative max-w-md w-full rounded-3xl p-8 border select-none text-center"
+            style={{
+              background: 'rgba(255, 255, 255, 0.04)',
+              backdropFilter: 'blur(36px) saturate(190%)',
+              WebkitBackdropFilter: 'blur(36px) saturate(190%)',
+              borderColor: 'rgba(255, 255, 255, 0.18)',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.05)',
+            }}
+          >
+            {/* Top Tag Monocromática */}
+            <div className="flex justify-center mb-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[10px] font-mono tracking-wider text-white/80 uppercase">
+                <span>PORTFÓLIO · DEMO INTERATIVA</span>
               </div>
             </div>
 
-            {/* Tipografia Principal */}
-            <div className="space-y-2">
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white uppercase">
-                MCP BUSINESS <span className="text-[#ff073a]">OS</span>
+            {/* Tipografia Principal Limpa */}
+            <div className="mb-6">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white uppercase">
+                MCP Business OS
               </h1>
-              <p className="text-xs sm:text-sm text-neutral-400 font-mono tracking-wide max-w-sm mx-auto">
-                Plataforma Unificada Soberana • Instância Demo de Alta Performance
+              <p className="text-xs text-white/60 font-light mt-1.5 leading-relaxed">
+                Plataforma Unificada Corporativa
               </p>
             </div>
 
-            {/* Painel Procedural de Carregamento Suave */}
-            <div className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 rounded-2xl p-5 space-y-3.5 shadow-2xl text-left">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-neutral-300 flex items-center gap-1.5 truncate">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                  <span className="truncate">{steps[currentStepIndex]}</span>
+            {/* Loading Minimalista e Elegante */}
+            <div className="space-y-2 mb-6 text-left">
+              <div className="flex items-center justify-between text-[11px] font-mono text-white/50 px-0.5">
+                <span>
+                  {progress < 100 ? 'Inicializando subsistemas...' : 'Ambiente pronto.'}
                 </span>
-                <span className="text-red-400 font-bold ml-2 shrink-0">{progress}%</span>
+                <span className="text-white/80 font-medium">{progress}%</span>
               </div>
 
-              {/* Barra de Progresso Fluida */}
-              <div className="w-full h-2 bg-black/60 rounded-full overflow-hidden border border-white/10 p-[1px]">
+              <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden border border-white/10 p-[1px]">
                 <div
-                  className="h-full bg-gradient-to-r from-red-600 via-red-500 to-amber-400 rounded-full transition-all duration-100 ease-out shadow-[0_0_12px_rgba(255,7,58,0.8)]"
+                  className="h-full bg-gradient-to-r from-white/60 via-white to-white/90 rounded-full transition-all duration-150 shadow-[0_0_10px_rgba(255,255,255,0.4)]"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-
-              <div className="flex items-center justify-between pt-1 text-[10px] font-mono text-neutral-400 border-t border-white/5">
-                <span className="flex items-center gap-1">
-                  <Crown className="w-3 h-3 text-amber-400" />
-                  Status: Super Admin Habilitado
-                </span>
-                <span className="text-emerald-400">Pronto para Interação</span>
-              </div>
             </div>
 
-            {/* Ações Imediatas */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={triggerLayoutReveal}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-mono text-xs font-bold shadow-[0_0_25px_rgba(255,7,58,0.4)] flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer"
-              >
-                <span>Explorar Software Demo</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <Link
-                href="/admin"
-                onClick={triggerLayoutReveal}
-                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white border border-white/10 font-mono text-xs font-semibold flex items-center justify-center gap-2 active:scale-95 transition-all"
-              >
-                <Crown className="w-3.5 h-3.5 text-amber-400" />
-                <span>Painel Admin Direto</span>
-              </Link>
-            </div>
+            {/* Ação Primária em Vidro Puro */}
+            <button
+              type="button"
+              onClick={triggerLayoutReveal}
+              className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-2xl text-xs font-semibold text-white transition-all cursor-pointer border border-white/20 hover:border-white/35 active:scale-[0.98]"
+              style={{
+                background: 'rgba(255, 255, 255, 0.08)',
+                backdropFilter: 'blur(16px)',
+                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.14)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
+              }}
+            >
+              <span>Explorar Demonstração</span>
+              <ArrowRight className="w-3.5 h-3.5 text-white/80" />
+            </button>
           </div>
         </div>
       )}
 
-      {/* ANIMAÇÃO SUAVE DE ENTRADA DO LAYOUT COMPLETO DO SOFTWARE */}
+      {/* Conteúdo da Aplicação */}
       <div
-        className={`w-full min-h-screen transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`w-full min-h-screen transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           introState === 'showing'
-            ? 'opacity-0 scale-[0.98] translate-y-4 blur-[2px]'
+            ? 'opacity-0 scale-[0.99] blur-[2px]'
             : introState === 'transitioning'
-            ? 'opacity-80 scale-[0.99] translate-y-1 blur-[1px]'
-            : 'opacity-100 scale-100 translate-y-0 blur-0'
+            ? 'opacity-80 scale-[0.99] blur-[1px]'
+            : 'opacity-100 scale-100 blur-0'
         }`}
       >
         {children}
       </div>
 
-      {/* FLOATING DEMO CONTROLLER (Pill Discreto e Sofisticado no Canto da Tela) */}
+      {/* Floating Demo Controller em Vidro Monocromático */}
       <aside
         aria-label="Controles da Demonstração"
         className="fixed bottom-4 right-4 z-[9990] font-mono text-xs select-none"
       >
-        <div className="bg-[#0b0507]/90 backdrop-blur-2xl border border-red-500/30 rounded-2xl shadow-[0_10px_35px_rgba(0,0,0,0.8),0_0_20px_rgba(255,7,58,0.2)] overflow-hidden transition-all duration-300">
+        <div
+          className="rounded-2xl border border-white/15 overflow-hidden transition-all duration-300"
+          style={{
+            background: 'rgba(255, 255, 255, 0.05)',
+            backdropFilter: 'blur(24px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
+          }}
+        >
           {/* Header do Widget */}
           <div className="p-2.5 sm:p-3 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span className="font-bold text-white text-[11px] tracking-wide">
-                MODO DEMO <span className="text-[#ff073a]">ADMIN</span>
-              </span>
-            </div>
+            <span className="font-medium text-white/90 text-[11px] tracking-wide">
+              Modo Demo
+            </span>
 
             <button
               type="button"
               onClick={() => setIsWidgetExpanded(!isWidgetExpanded)}
-              className="text-neutral-400 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/10 cursor-pointer"
+              className="text-white/60 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/10 cursor-pointer"
               title={isWidgetExpanded ? 'Recolher opções' : 'Expandir atalhos rápidos'}
             >
               {isWidgetExpanded ? (
@@ -247,46 +206,35 @@ export function DemoExperienceWrapper({ children }: DemoExperienceWrapperProps) 
 
           {/* Atalhos Rápidos da Demo */}
           {isWidgetExpanded && (
-            <div className="p-3 pt-0 border-t border-white/10 space-y-1.5 animate-fadeIn">
+            <div className="p-3 pt-0 border-t border-white/10 space-y-1.5">
               <Link
                 href="/admin"
-                className="flex items-center gap-2 p-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition-all text-[11px]"
+                className="flex items-center gap-2 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border border-white/10 transition-all text-[11px]"
               >
-                <Crown className="w-3.5 h-3.5 shrink-0" />
-                <span>Painel Admin (Acesso Total)</span>
+                <span>Painel Admin</span>
               </Link>
 
               <Link
                 href="/shop"
-                className="flex items-center gap-2 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white border border-white/10 transition-all text-[11px]"
+                className="flex items-center gap-2 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border border-white/10 transition-all text-[11px]"
               >
-                <ShoppingBag className="w-3.5 h-3.5 text-[#ff073a] shrink-0" />
-                <span>Loja & Serviços Demo</span>
+                <span>Loja &amp; Serviços</span>
               </Link>
 
               <Link
                 href="/comunidade"
-                className="flex items-center gap-2 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white border border-white/10 transition-all text-[11px]"
+                className="flex items-center gap-2 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border border-white/10 transition-all text-[11px]"
               >
-                <Users className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                <span>Comunidade Demo</span>
-              </Link>
-
-              <Link
-                href="/comunidade/login"
-                className="flex items-center gap-2 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white border border-white/10 transition-all text-[11px]"
-              >
-                <Lock className="w-3.5 h-3.5 text-red-400 shrink-0" />
-                <span>Tela de Login Preenchida</span>
+                <span>Comunidade</span>
               </Link>
 
               <button
                 type="button"
                 onClick={handleReplayIntro}
-                className="w-full flex items-center justify-center gap-1.5 p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/5 text-[10px] transition-all cursor-pointer mt-1"
+                className="w-full flex items-center justify-center gap-1.5 p-2 rounded-xl text-white/60 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 text-[10px] transition-all cursor-pointer mt-1"
               >
-                <RefreshCw className="w-3 h-3" />
-                <span>Rever Animação de Entrada</span>
+                <RotateCcw className="w-3 h-3 text-white/70" />
+                <span>Rever Entrada</span>
               </button>
             </div>
           )}

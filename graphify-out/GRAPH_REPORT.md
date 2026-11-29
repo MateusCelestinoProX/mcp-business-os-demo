@@ -1,7 +1,7 @@
-# Graph Report - mcp-business-os-demo  (2026-11-11)
+# Graph Report - mcp-business-os-demo  (2026-11-29)
 
 ## Corpus Check
-- 295 files · ~9,773,588 words
+- 295 files · ~9,773,316 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `55b50e16`
+- Built from commit: `1a87950e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
