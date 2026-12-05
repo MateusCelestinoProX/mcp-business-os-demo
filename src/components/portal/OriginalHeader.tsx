@@ -61,7 +61,7 @@ export function OriginalHeader({ profile, onNavigate }: OriginalHeaderProps) {
         {/* Imagem de Fundo Full-Width + SHADER DINÂMICO ESTÁVEL DE ALTA PERFORMANCE */}
         <div className="absolute inset-0 z-0">
           <img
-            src={profile?.heroGif || '/assets/hero_landscape.gif'}
+            src={profile?.heroGif || '/assets/hero_cover.webp'}
             alt="Mateus Celestino Pro X Cover Cyberpunk"
             className="w-full h-full object-cover object-[center_40%] scale-[1.02] transform filter brightness-[0.62] contrast-[1.2]"
             loading="eager"

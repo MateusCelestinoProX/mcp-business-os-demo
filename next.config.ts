@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
     ],
   },
   images: {
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000, // 1 ano de cache para imagens otimizadas
     remotePatterns: [
@@ -27,6 +28,19 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "wccrxgczldiviilkfsuj.supabase.co" },
       { protocol: "https", hostname: "**.supabase.co" },
       { protocol: "https", hostname: "d8j0ntlcm91z4.cloudfront.net" },
+    ],
+  },
+  outputFileTracingExcludes: {
+    '*': [
+      'public/assets/**',
+      'public/comunidade/**',
+      'public/biblioteca/**',
+      'public/showcase/**',
+      'public/photografy-contato/**',
+      'graphify-out/**',
+      'tests/**',
+      'scripts/**',
+      'docs/**',
     ],
   },
   async redirects() {

@@ -1,16 +1,16 @@
-# Graph Report - mcp-business-os-demo  (2026-11-29)
+# Graph Report - mcp-business-os-demo  (2026-12-05)
 
 ## Corpus Check
-- 295 files · ~9,773,316 words
+- 293 files · ~580,429 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2274 nodes · 4767 edges · 149 communities (100 shown, 34 thin omitted)
+- 2247 nodes · 4443 edges · 160 communities (97 shown, 45 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 72 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1a87950e`
+- Built from commit: `3b0cf1e1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -67,33 +67,33 @@
 - BRIEFING — 2026-10-14T15:40:00Z
 - BRIEFING — 2026-10-14T15:54:00Z
 - BRIEFING — 2026-10-14T15:55:00Z
-- [id]/page.tsx
+- cn
 - Progress — Form Builder SaaS Specialist
 - migrate_to_supabase.js
 - Progress — Growth Engineer & Portal Institucional Specialist
 - Progress — Members Area & Community Engineer (agent-members)
-- q
-- en
+- .getExtension
+- sn
 - Relatório de Handoff — WebGL & Shaders Specialist (agent-shaders)
 - devDependencies
 - Relatório de Handoff — Members Area & Community Engineer (agent-members)
-- cn
+- Badge.tsx
 - Relatório de Handoff — Lead Frontend & Glassmorphism Architect (agent-foundations)
 - scripts
 - library.test.mjs
 - admin/page.tsx
 - server-guardian.js
 - Relatório de Handoff — Database Architect & Drizzle Master (agent-database)
-- download/route.ts
-- admin/layout.tsx
-- shop-resources/route.ts
+- login/route.ts
+- verifyAdminRequest
+- admin/banners/route.ts
 - Relatório de Handoff — Growth Engineer & Portal Institucional Specialist (agent-marketing)
 - auth_feedback_comunidade.test.mjs
-- sr
+- zt
 - .update
 - tn
 - W
-- mantis_security_hardening.test.ts
+- getTrustedSiteUrl
 - super_compress.js
 - catalog.ts
 - community-shaders.js
@@ -101,7 +101,7 @@
 - _
 - biblioteca/route.ts
 - comunidade/route.ts
-- BannersControlSuite.tsx
+- banners/page.tsx
 - .computeFrenetFrames
 - tailwindcss
 - U
@@ -116,19 +116,23 @@
 - V
 - react
 - script.js
-- j
-- SearchHeader.tsx
+- mercadopago/route.ts
+- shop-resources/route.ts
 - MCP Business OS — [DEMO SHOWCASE & PORTFÓLIO]
-- lucide-react
+- leads/route.ts
+- articles/route.ts
+- PhotografyContactHub.tsx
+- ResourceCard.tsx
 - schema.ts
-- verifyAdminRequest
+- sanitize.ts
 - K
-- ShopControlSuite.tsx
-- gr
+- lucide-react
+- q
 - vercel.json
-- useVerifiedAuth
-- l
+- articles/[id]/route.ts
+- .getRenderList
 - showcase/route.ts
+- members/route.ts
 - visual_stability.test.mjs
 - comunidade_red_shaders_enriched.test.mjs
 - scroll-probe.mjs
@@ -138,15 +142,19 @@
 - 5. Especificação das Rotas de API (REST / JSON)
 - 🚀 Os 6 Pilares do Sistema
 - 3. Acervos de Dados Embutidos & Ativos Intelectuais
-- sw.js
+- supabase_deep_audit.js
 - admin_vertical_sidebar_layout.test.ts
+- upload/route.ts
+- stats/route.ts
+- health/route.ts
 - url-guard.ts
 - portal_home_mobile.test.ts
-- banners/page.tsx
+- LibraryControlSuite.tsx
 - cookies.ts
 - Estabilidade Visual & Resolução de GPU Scroll — Incidente INC-2026-10-17-SCROLL
 - 🔬 Diagnóstico e Investigação das Causas Raízes
-- StacksSection.tsx
+- shop/route.ts
+- overrides
 - structured-data.ts
 - legal_and_cookies_minimalist.test.ts
 
@@ -154,13 +162,13 @@
 1. `_` - 208 edges
 2. `react` - 90 edges
 3. `lucide-react` - 57 edges
-4. `verifyAdminRequest()` - 53 edges
-5. `cn()` - 41 edges
-6. `requestAnimationFrame()` - 39 edges
-7. `setupEventListeners()` - 36 edges
-8. `instantiateShader()` - 35 edges
-9. `U` - 35 edges
-10. `V` - 33 edges
+4. `cn()` - 41 edges
+5. `requestAnimationFrame()` - 39 edges
+6. `setupEventListeners()` - 36 edges
+7. `instantiateShader()` - 35 edges
+8. `U` - 35 edges
+9. `V` - 33 edges
+10. `verifyAdminRequest()` - 32 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `runTests()` --calls--> `signToken()`  [EXTRACTED]
@@ -177,7 +185,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (149 total, 34 thin omitted)
+## Communities (160 total, 45 thin omitted)
 
 ### Community 0 - "Relatório de Survey Técnico — Explorer 2"
 Cohesion: 0.08
@@ -280,36 +288,36 @@ Cohesion: 0.29
 Nodes (6): 1. Observation (Observações Diretas), 2. Logic Chain (Cadeia de Raciocínio), 3. Caveats (Ressalvas e Limitações), 4. Conclusion (Conclusão), 5. Verification Method (Método de Verificação), Relatório de Handoff — Explorer 3 (Fase de Survey)
 
 ### Community 41 - "package.json"
-Cohesion: 0.08
-Nodes (24): description, name, overrides, postcss, private, version, clsx, drizzle-kit (+16 more)
+Cohesion: 0.10
+Nodes (20): description, name, private, version, clsx, framer-motion, jose, postcss (+12 more)
 
 ### Community 42 - "dependencies"
-Cohesion: 0.11
-Nodes (19): dependencies, bcryptjs, clsx, drizzle-orm, framer-motion, jose, lucide-react, marked (+11 more)
+Cohesion: 0.13
+Nodes (15): dependencies, clsx, framer-motion, jose, lucide-react, marked, next, ogl (+7 more)
 
 ### Community 43 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 44 - "admin-guard.ts"
-Cohesion: 0.11
-Nodes (39): DELETE(), GET(), POST(), AdminVerificationResult, authErrorResponse(), extractRequestToken(), forbiddenResponse(), NO_STORE_HEADERS (+31 more)
+Cohesion: 0.09
+Nodes (36): AdminLayout(), dynamic, metadata, revalidate, AdminLibraryControlPage(), AdminShopPage(), dynamic, GET() (+28 more)
 
 ### Community 45 - ".copy"
-Cohesion: 0.08
-Nodes (11): er, he(), ke, Lt, Ot, ri(), ui(), ur() (+3 more)
+Cohesion: 0.06
+Nodes (21): er, v(), he(), ke, Lt, Ot, sr(), C() (+13 more)
 
 ### Community 47 - "app.js"
 Cohesion: 0.07
 Nodes (94): applyBgSettingsUI(), clearAuthAlert(), convertToEmbedUrl(), _deprecatedAdminViewLegacy(), embedLessonMetadata(), escapeHtml(), escapeJs(), extractLessonMetadata() (+86 more)
 
 ### Community 48 - "it"
-Cohesion: 0.17
+Cohesion: 0.16
 Nodes (3): Ds(), it, St
 
 ### Community 49 - "ShaderBackground.tsx"
-Cohesion: 0.06
-Nodes (63): initGalaxy(), initSingularity(), ogl, @react-three/drei, @react-three/fiber, three, BalatroShader(), BalatroShaderProps (+55 more)
+Cohesion: 0.05
+Nodes (67): initGalaxy(), initSingularity(), ogl, three, AdminRedShader(), AdminRedShaderProps, StackItem, STACKS (+59 more)
 
 ### Community 50 - "BRIEFING — 2026-10-14T15:40:00Z"
 Cohesion: 0.18
@@ -323,37 +331,33 @@ Nodes (10): Artifact Index, BRIEFING — 2026-10-14T15:54:00Z, Current Parent, �
 Cohesion: 0.18
 Nodes (10): Artifact Index, BRIEFING — 2026-10-14T15:55:00Z, Current Parent, 🔒 Key Constraints, Key Decisions Made, Loaded Skills, Mission, 🔒 My Identity (+2 more)
 
-### Community 53 - "[id]/page.tsx"
-Cohesion: 0.23
-Nodes (10): dynamicParams, PageProps, CatalogGrid(), CatalogGridProps, getExtensionBadge(), DownloadButton(), DownloadButtonProps, ResourceViewer() (+2 more)
+### Community 53 - "cn"
+Cohesion: 0.13
+Nodes (21): MEDIA_CATALOG, MediaItem, MidiasPage(), MemberCard(), VideoPlayer(), VideoPlayerProps, CatalogGrid(), CatalogGridProps (+13 more)
 
 ### Community 54 - "Progress — Form Builder SaaS Specialist"
 Cohesion: 0.50
 Nodes (3): Progress — Form Builder SaaS Specialist, Status Atual: Build & Verificação Final, Tarefas
 
 ### Community 55 - "migrate_to_supabase.js"
-Cohesion: 0.20
-Nodes (6): bcryptjs, bcrypt, fs, migrate(), path, { Pool }
-
-### Community 58 - "q"
-Cohesion: 0.21
-Nodes (4): p(), q, ze, zi()
+Cohesion: 0.29
+Nodes (5): bcrypt, fs, migrate(), path, { Pool }
 
 ### Community 60 - "Relatório de Handoff — WebGL & Shaders Specialist (agent-shaders)"
 Cohesion: 0.29
 Nodes (6): 1. Observation (Observações Diretas), 2. Logic Chain (Cadeia Lógica), 3. Caveats (Ressalvas), 4. Conclusion (Conclusão), 5. Verification Method (Método de Verificação), Relatório de Handoff — WebGL & Shaders Specialist (agent-shaders)
 
 ### Community 61 - "devDependencies"
-Cohesion: 0.15
-Nodes (13): devDependencies, drizzle-kit, postcss, tailwindcss, @tailwindcss/postcss, tsx, @types/bcryptjs, @types/node (+5 more)
+Cohesion: 0.20
+Nodes (10): devDependencies, postcss, tailwindcss, @tailwindcss/postcss, tsx, @types/node, @types/react, @types/react-dom (+2 more)
 
 ### Community 62 - "Relatório de Handoff — Members Area & Community Engineer (agent-members)"
 Cohesion: 0.29
 Nodes (6): 1. Observation (Observações Diretas), 2. Logic Chain (Cadeia de Raciocínio), 3. Caveats (Ressalvas e Limitações), 4. Conclusion (Conclusão), 5. Verification Method (Método de Verificação), Relatório de Handoff — Members Area & Community Engineer (agent-members)
 
-### Community 63 - "cn"
-Cohesion: 0.10
-Nodes (31): MEDIA_CATALOG, MediaItem, MidiasPage(), CheckoutModal(), CheckoutModalProps, CommunityFeed(), CommunityPost, PostComment (+23 more)
+### Community 63 - "Badge.tsx"
+Cohesion: 0.11
+Nodes (24): CheckoutModal(), CheckoutModalProps, CommunityFeed(), CommunityPost, PostComment, MemberCardProps, MemberProfile, FormData (+16 more)
 
 ### Community 64 - "Relatório de Handoff — Lead Frontend & Glassmorphism Architect (agent-foundations)"
 Cohesion: 0.29
@@ -368,8 +372,8 @@ Cohesion: 0.29
 Nodes (4): PROJECT_ROOT, PUBLIC_CATALOG_PATH, SOURCE_DIR, SRC_CATALOG_PATH
 
 ### Community 67 - "admin/page.tsx"
-Cohesion: 0.09
-Nodes (33): AdminPanelPage(), verifyServerSession(), ArticleItem, EndpointLatency, LeadItem, MemberItem, ShopHeroConfig, ShopProductConfig (+25 more)
+Cohesion: 0.11
+Nodes (27): AdminPanelPage(), verifyServerSession(), ArticleItem, EndpointLatency, LeadItem, MemberItem, ShopHeroConfig, ShopProductConfig (+19 more)
 
 ### Community 68 - "server-guardian.js"
 Cohesion: 0.20
@@ -379,76 +383,76 @@ Nodes (17): checkHealthThreshold(), cleanNextCache(), freePort(), fs, gracefulSh
 Cohesion: 0.29
 Nodes (6): 1. Observation (Observações Diretas), 2. Logic Chain (Cadeia de Raciocínio), 3. Caveats (Ressalvas), 4. Conclusion (Conclusão), 5. Verification Method (Método de Verificação), Relatório de Handoff — Database Architect & Drizzle Master (agent-database)
 
-### Community 70 - "download/route.ts"
-Cohesion: 0.18
-Nodes (18): hashDigestHex(), POST(), POST(), GET(), POST(), resolveLeadSource(), dynamic, GET() (+10 more)
+### Community 70 - "login/route.ts"
+Cohesion: 0.20
+Nodes (16): hashDigestHex(), POST(), POST(), authenticateAdmin(), authenticateMember(), hashPassword(), verifyPassword(), attemptsMap (+8 more)
 
-### Community 71 - "admin/layout.tsx"
-Cohesion: 0.40
-Nodes (5): AdminLayout(), dynamic, metadata, revalidate, requireAdminSession()
+### Community 71 - "verifyAdminRequest"
+Cohesion: 0.10
+Nodes (36): asyncPool(), CATALOG_PATH, MANIFEST_PATH, ManifestEntry, PUBLIC_CATALOG_PATH, runCompleteMigration(), uploadWithRetry(), dynamic (+28 more)
 
-### Community 72 - "shop-resources/route.ts"
-Cohesion: 0.08
-Nodes (16): DELETE(), dynamic, GET(), LEGACY_MOCK_BANNER_IDS, POST(), DEFAULT_CONFIG, dynamic, dynamic (+8 more)
+### Community 72 - "admin/banners/route.ts"
+Cohesion: 0.31
+Nodes (7): DELETE(), dynamic, GET(), POST(), PUT(), dynamic, GET()
 
 ### Community 73 - "Relatório de Handoff — Growth Engineer & Portal Institucional Specialist (agent-marketing)"
 Cohesion: 0.29
 Nodes (6): 1. Observation (Observações Diretas), 2. Logic Chain (Cadeia Lógica), 3. Caveats (Ressalvas), 4. Conclusion (Conclusão), 5. Verification Method (Método de Verificação), Relatório de Handoff — Growth Engineer & Portal Institucional Specialist (agent-marketing)
 
-### Community 75 - "sr"
-Cohesion: 0.11
-Nodes (12): Ie(), Ne(), nn(), or, sr(), C(), et(), L() (+4 more)
+### Community 75 - "zt"
+Cohesion: 0.13
+Nodes (10): be(), Ie(), Ne(), nn(), or, rn, l(), h() (+2 more)
 
 ### Community 76 - ".update"
-Cohesion: 0.12
-Nodes (5): cs, Fs(), is, rr, Ys()
+Cohesion: 0.16
+Nodes (4): cs, is, rr, Ys()
 
 ### Community 77 - "tn"
 Cohesion: 0.15
 Nodes (6): fr(), A(), E(), m(), ns(), tn
 
 ### Community 78 - "W"
-Cohesion: 0.07
-Nodes (12): bi(), _i(), on, pn, pt, Se(), Si(), Ti() (+4 more)
+Cohesion: 0.06
+Nodes (14): bi(), Fs(), _i(), on, pn, pt, Se(), Si() (+6 more)
 
-### Community 79 - "mantis_security_hardening.test.ts"
-Cohesion: 0.15
-Nodes (18): handleMercadoPagoWebhook(), PlanDefinition, PLANS, POST(), dynamic, EXTENDED_PLANS, POST(), POST() (+10 more)
+### Community 79 - "getTrustedSiteUrl"
+Cohesion: 0.25
+Nodes (8): dynamic, EXTENDED_PLANS, POST(), POST(), GET(), POST(), COMMUNITY_PLANS, getTrustedSiteUrl()
 
 ### Community 80 - "super_compress.js"
 Cohesion: 0.29
 Nodes (9): { execFileSync }, formatBytes(), fs, getAllFiles(), getDirSize(), path, PUBLIC_DIR, run() (+1 more)
 
 ### Community 81 - "catalog.ts"
-Cohesion: 0.21
-Nodes (17): dynamic, GET(), isResourcePremium(), sanitizeResourceForTier(), BibliotecaItemPage(), generateMetadata(), generateStaticParams(), classifyQuickCategories() (+9 more)
+Cohesion: 0.09
+Nodes (23): dynamic, GET(), isResourcePremium(), sanitizeResourceForTier(), BibliotecaItemPage(), dynamicParams, generateMetadata(), generateStaticParams() (+15 more)
 
 ### Community 82 - "community-shaders.js"
 Cohesion: 0.07
-Nodes (60): buildStrandsPalette(), easePower2InOut(), getOptimizedDPR(), hexToRgb(), hexToRgbArr(), initAntigravity(), initAurora(), initBalatro() (+52 more)
+Nodes (61): buildStrandsPalette(), easePower2InOut(), getOptimizedDPR(), hexToRgb(), hexToRgbArr(), initAntigravity(), initAurora(), initBalatro() (+53 more)
 
 ### Community 84 - "_"
 Cohesion: 0.03
-Nodes (51): _, ae(), at, bs(), bt(), ce(), ct(), dt (+43 more)
+Nodes (52): _, ae(), at, bs(), bt(), ce(), ct(), dt (+44 more)
 
-### Community 89 - "BannersControlSuite.tsx"
-Cohesion: 0.42
-Nodes (6): BannersControlSuiteProps, BannerFrequency, BannersConfig, BannerTheme, BannerType, SmartBanner
+### Community 89 - "banners/page.tsx"
+Cohesion: 0.21
+Nodes (11): AdminBannersPage(), dynamic, metadata, revalidate, BannersControlSuite(), BannersControlSuiteProps, BannerFrequency, BannersConfig (+3 more)
 
 ### Community 90 - ".computeFrenetFrames"
 Cohesion: 0.14
 Nodes (5): cr, dr(), Ee(), ki(), pr()
 
 ### Community 92 - "U"
-Cohesion: 0.05
-Nodes (19): ai(), ci(), di(), _e(), fi(), gi(), hi(), ii() (+11 more)
+Cohesion: 0.04
+Nodes (19): ai(), ci(), di(), fi(), gi(), hi(), ii(), li() (+11 more)
 
 ### Community 95 - "ar"
 Cohesion: 0.09
 Nodes (5): ar, kt(), mr, Ut(), yr
 
 ### Community 96 - "portal_restoration.test.ts"
-Cohesion: 0.25
+Cohesion: 0.22
 Nodes (7): articles, articlesPath, BASE_DIR, requiredComponents, siteData, siteDataPath, testContactApi()
 
 ### Community 97 - ".z"
@@ -460,68 +464,64 @@ Cohesion: 0.40
 Nodes (3): fs, path, { Pool }
 
 ### Community 101 - "library-manager.ts"
-Cohesion: 0.07
-Nodes (68): asyncPool(), CATALOG_PATH, MANIFEST_PATH, ManifestEntry, PUBLIC_CATALOG_PATH, runCompleteMigration(), uploadWithRetry(), dynamic (+60 more)
+Cohesion: 0.13
+Nodes (37): dynamic, POST(), dynamic, POST(), DELETE(), dynamic, GET(), PUT() (+29 more)
 
 ### Community 104 - "V"
 Cohesion: 0.08
 Nodes (4): De(), ji(), qi(), V
 
 ### Community 105 - "react"
-Cohesion: 0.08
-Nodes (19): react, ErrorProps, GlobalErrorProps, HOME_FAQS, HomePage(), DemoExperienceWrapperProps, ContatoSection(), ContatoSectionProps (+11 more)
+Cohesion: 0.07
+Nodes (23): react, ErrorProps, GlobalErrorProps, HOME_FAQS, HomePage(), AlternatingHeroShaders(), ContatoSection(), ContatoSectionProps (+15 more)
 
 ### Community 106 - "script.js"
 Cohesion: 0.15
 Nodes (6): animate(), closeMobileMenu(), initParticles(), openMobileMenu(), Particle, toggleMobileMenu()
 
-### Community 108 - "j"
-Cohesion: 0.33
-Nodes (4): v(), j(), tr, R()
+### Community 108 - "mercadopago/route.ts"
+Cohesion: 0.27
+Nodes (9): handleMercadoPagoWebhook(), PlanDefinition, PLANS, POST(), hasProcessedPayment(), markPaymentProcessed(), processedPaymentIds, verifyMercadoPagoWebhookSignature() (+1 more)
 
-### Community 109 - "SearchHeader.tsx"
-Cohesion: 0.50
-Nodes (4): CATEGORY_ITEMS, SearchHeader(), SearchHeaderProps, QuickCategory
+### Community 109 - "shop-resources/route.ts"
+Cohesion: 0.25
+Nodes (5): demoConfig, dynamic, POST(), PUT(), BASE_DIR
 
 ### Community 110 - "MCP Business OS — [DEMO SHOWCASE & PORTFÓLIO]"
 Cohesion: 0.18
 Nodes (8): 📚 Documentação Especializada, 🛠️ Instalação e Execução Local, MCP Business OS — [DEMO SHOWCASE & PORTFÓLIO], Passo a Passo, Pré-requisitos, 🌟 Recursos Exclusivos da Versão Demo, 🔒 Segurança e Governança, 🏛️ Visão Geral da Arquitetura
 
-### Community 115 - "lucide-react"
-Cohesion: 0.08
-Nodes (15): lucide-react, ResourceCardProps, ResourceDetailViewerProps, ResourceSearch(), ResourceSearchProps, ArticleData, ArticleModalProps, CategoryItem (+7 more)
+### Community 112 - "leads/route.ts"
+Cohesion: 0.33
+Nodes (5): DEMO_LEADS, dynamic, GET(), POST(), runTests()
+
+### Community 115 - "ResourceCard.tsx"
+Cohesion: 0.29
+Nodes (5): ResourceCardProps, ResourceDetailViewerProps, LibraryCategoryGroup, LibraryItem, LibraryResponse
 
 ### Community 116 - "schema.ts"
-Cohesion: 0.07
-Nodes (31): drizzle-orm, pg, { Client }, dynamic, dynamic, dynamic, dynamic, dynamic (+23 more)
+Cohesion: 0.11
+Nodes (21): checkDatabaseHealth(), checkDbStatus, isDbConfigured, AdminUser, adminUsers, Article, articles, AuthSession (+13 more)
 
-### Community 117 - "verifyAdminRequest"
+### Community 117 - "sanitize.ts"
 Cohesion: 0.10
-Nodes (39): marked, GET(), normalizeShopResourcesConfig(), POST(), GET(), DELETE(), dynamic, GET() (+31 more)
+Nodes (29): marked, COVER_PRESETS, PostEditorData, PostEditorModal(), PostEditorModalProps, ArticleData, ArticleModal(), ArticleModalProps (+21 more)
 
 ### Community 118 - "K"
+Cohesion: 0.21
+Nodes (3): br, K, kr
+
+### Community 119 - "lucide-react"
 Cohesion: 0.13
-Nodes (4): br, K, kr, nr
+Nodes (21): lucide-react, ShopPage(), PRESET_COVERS, ShopControlSuiteProps, useVerifiedAuth(), Footer(), MobileBottomNav(), MobileNavItem (+13 more)
 
-### Community 119 - "ShopControlSuite.tsx"
-Cohesion: 0.18
-Nodes (14): ShopPage(), PRESET_COVERS, ShopControlSuiteProps, AlternatingHeroBanner(), AlternatingHeroBannerProps, BannerMetricItem, DEFAULT_BANNER_METRICS, ShopData (+6 more)
-
-### Community 120 - "gr"
-Cohesion: 0.29
-Nodes (3): As(), gr, Vr()
+### Community 120 - "q"
+Cohesion: 0.15
+Nodes (6): As(), en, p(), gr, q, Vr()
 
 ### Community 121 - "vercel.json"
 Cohesion: 0.29
 Nodes (6): buildCommand, cleanUrls, framework, headers, installCommand, $schema
-
-### Community 122 - "useVerifiedAuth"
-Cohesion: 0.16
-Nodes (12): useVerifiedAuth(), Footer(), MobileBottomNav(), MobileNavItem, mobileNavItems, Navbar(), AlternatingHeroShaders(), OriginalHeader() (+4 more)
-
-### Community 124 - "l"
-Cohesion: 0.19
-Nodes (7): be(), gt, rn, l(), zr, h(), l()
 
 ### Community 127 - "visual_stability.test.mjs"
 Cohesion: 0.38
@@ -552,12 +552,12 @@ Cohesion: 0.50
 Nodes (4): 3.1. Acervo de 176 Artigos Técnicos, 3.2. Cofre com 406 Recursos Intelectuais, 3.3. Dados do Shop e Perfil Institucional, 3. Acervos de Dados Embutidos & Ativos Intelectuais
 
 ### Community 143 - "url-guard.ts"
-Cohesion: 0.20
-Nodes (14): dynamic, POST(), dynamic, OPTIONS(), POST(), OPTIONS(), verifySameOriginRequest(), assertSafeExternalUrl() (+6 more)
+Cohesion: 0.19
+Nodes (16): dynamic, POST(), dynamic, OPTIONS(), POST(), OPTIONS(), verifySameOriginRequest(), addItemToLibrary() (+8 more)
 
-### Community 146 - "banners/page.tsx"
-Cohesion: 0.09
-Nodes (20): AdminBannersPage(), dynamic, metadata, revalidate, AdminLibraryControlPage(), dynamic, metadata, revalidate (+12 more)
+### Community 146 - "LibraryControlSuite.tsx"
+Cohesion: 0.14
+Nodes (13): dynamic, metadata, revalidate, dynamic, metadata, revalidate, AdminSidebar(), AdminSidebarProps (+5 more)
 
 ### Community 147 - "cookies.ts"
 Cohesion: 0.15
@@ -571,30 +571,26 @@ Nodes (9): 📜 As 13 Regras de Ouro de Estabilidade Visual e Performance, Crit�
 Cohesion: 0.25
 Nodes (8): 1. Causa Raiz Primária: `content-visibility: auto` com `contain-intrinsic-size` Fixo, 2. Causa Raiz Secundária: Sobrecarga de `backdrop-filter` sobre Fundo WebGL Animado, 3. Causa Raiz Terciária: Erro de Compilação no Fragment Shader `RippleGrid`, 4. Causa Raiz Quaternária: Colisão de Cache entre `next build` e `next dev`, 🔬 Diagnóstico e Investigação das Causas Raízes, O Mecanismo da Falha:, O Mecanismo da Falha:, O Problema dos 87 Filtros de Fundo:
 
-### Community 153 - "StacksSection.tsx"
-Cohesion: 0.22
-Nodes (4): StackItem, STACKS, StacksSection(), getAdaptiveDPR()
-
 ### Community 156 - "structured-data.ts"
 Cohesion: 0.05
-Nodes (86): nextConfig, next, AuditCheck, runSeoDeepAudit(), ArtigosLayout(), metadata, ArtigosPortalPage(), ArtigoDetailPage() (+78 more)
+Nodes (87): nextConfig, next, AuditCheck, runSeoDeepAudit(), ArtigosLayout(), metadata, ArtigosPortalPage(), ArtigoDetailPage() (+79 more)
 
 ## Knowledge Gaps
-- **694 isolated node(s):** `nextConfig`, `name`, `version`, `private`, `description` (+689 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 971 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **682 isolated node(s):** `nextConfig`, `name`, `version`, `private`, `description` (+677 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 968 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **45 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `_` connect `_` to `.copy`, `it`, `q`, `en`, `sr`, `.update`, `tn`, `W`, `community-shaders.js`, `.x`, `.computeFrenetFrames`, `U`, `ar`, `.z`, `.addAttribute`, `ks`, `le`, `V`, `j`, `K`, `gr`, `l`?**
-  _High betweenness centrality (0.279) - this node is a cross-community bridge._
-- **Why does `cn()` connect `cn` to `admin/page.tsx`, `SearchHeader.tsx`, `W`, `banners/page.tsx`, `lucide-react`, `[id]/page.tsx`, `ShopControlSuite.tsx`, `useVerifiedAuth`?**
-  _High betweenness centrality (0.234) - this node is a cross-community bridge._
+- **Why does `_` connect `_` to `.copy`, `it`, `.getExtension`, `sn`, `zt`, `.update`, `tn`, `W`, `community-shaders.js`, `.x`, `.computeFrenetFrames`, `U`, `ar`, `.z`, `.addAttribute`, `ks`, `le`, `V`, `K`, `q`, `.getRenderList`?**
+  _High betweenness centrality (0.285) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `admin/page.tsx`, `W`, `LibraryControlSuite.tsx`, `ResourceCard.tsx`, `lucide-react`, `Badge.tsx`?**
+  _High betweenness centrality (0.242) - this node is a cross-community bridge._
 - **Why does `on` connect `W` to `_`?**
-  _High betweenness centrality (0.231) - this node is a cross-community bridge._
+  _High betweenness centrality (0.237) - this node is a cross-community bridge._
 - **What connects `nextConfig`, `name`, `version` to the rest of the system?**
-  _694 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _682 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Relatório de Survey Técnico — Explorer 2` be split into smaller, more focused modules?**
   _Cohesion score 0.08 - nodes in this community are weakly interconnected._
 - **Should `3. Investigação Detalhada: Projeto 4 — Biblioteca Oculta de Recursos (`s-a-a-s-full-hidden-library`)` be split into smaller, more focused modules?**
