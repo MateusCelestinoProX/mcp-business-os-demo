@@ -1,42 +1,75 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  RotateCcw,
   ChevronUp,
   ChevronDown,
 } from 'lucide-react';
+
+// Flag em memória de módulo: persiste em navegações/remounts SPA, mas reseta no F5 / reload.
+let hasIntroShownInPageLoad = false;
 
 interface DemoExperienceWrapperProps {
   children: React.ReactNode;
 }
 
 export function DemoExperienceWrapper({ children }: DemoExperienceWrapperProps) {
-  const [introState, setIntroState] = useState<'showing' | 'transitioning' | 'completed'>('showing');
+  const [introState, setIntroState] = useState<'showing' | 'transitioning' | 'completed'>(() =>
+    hasIntroShownInPageLoad ? 'completed' : 'showing'
+  );
   const [progress, setProgress] = useState(0);
   const [isWidgetExpanded, setIsWidgetExpanded] = useState(false);
 
-  useEffect(() => {
-    const alreadySeen = typeof window !== 'undefined' ? sessionStorage.getItem('mcp_demo_intro_seen') : null;
-    const isDirectSubroute = typeof window !== 'undefined' && 
-      (window.location.pathname.startsWith('/admin') || window.location.pathname.includes('/login'));
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const autoRevealTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const completeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    if (alreadySeen && isDirectSubroute) {
+  const clearIntroTimers = useCallback(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    if (autoRevealTimeoutRef.current) {
+      clearTimeout(autoRevealTimeoutRef.current);
+      autoRevealTimeoutRef.current = null;
+    }
+  }, []);
+
+  const triggerLayoutReveal = useCallback(() => {
+    if (hasIntroShownInPageLoad) return;
+    hasIntroShownInPageLoad = true;
+    clearIntroTimers();
+
+    setIntroState('transitioning');
+    if (completeTimeoutRef.current) {
+      clearTimeout(completeTimeoutRef.current);
+    }
+    completeTimeoutRef.current = setTimeout(() => {
+      setIntroState('completed');
+      completeTimeoutRef.current = null;
+    }, 600);
+  }, [clearIntroTimers]);
+
+  useEffect(() => {
+    if (hasIntroShownInPageLoad) {
       setIntroState('completed');
       return;
     }
 
     let currentProgress = 0;
-    const interval = setInterval(() => {
+    intervalRef.current = setInterval(() => {
       currentProgress += 2.5;
       if (currentProgress >= 100) {
         currentProgress = 100;
-        clearInterval(interval);
+        if (intervalRef.current) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
         setProgress(100);
 
-        setTimeout(() => {
+        autoRevealTimeoutRef.current = setTimeout(() => {
           triggerLayoutReveal();
         }, 500);
       } else {
@@ -44,37 +77,10 @@ export function DemoExperienceWrapper({ children }: DemoExperienceWrapperProps) 
       }
     }, 35);
 
-    return () => clearInterval(interval);
-  }, []);
-
-  const triggerLayoutReveal = () => {
-    setIntroState('transitioning');
-    if (typeof window !== 'undefined') {
-      sessionStorage.setItem('mcp_demo_intro_seen', 'true');
-    }
-    setTimeout(() => {
-      setIntroState('completed');
-    }, 600);
-  };
-
-  const handleReplayIntro = () => {
-    setProgress(0);
-    setIntroState('showing');
-    let currentProgress = 0;
-    const interval = setInterval(() => {
-      currentProgress += 3;
-      if (currentProgress >= 100) {
-        currentProgress = 100;
-        clearInterval(interval);
-        setProgress(100);
-        setTimeout(() => {
-          triggerLayoutReveal();
-        }, 400);
-      } else {
-        setProgress(Math.floor(currentProgress));
-      }
-    }, 30);
-  };
+    return () => {
+      clearIntroTimers();
+    };
+  }, [clearIntroTimers, triggerLayoutReveal]);
 
   return (
     <>
@@ -227,15 +233,6 @@ export function DemoExperienceWrapper({ children }: DemoExperienceWrapperProps) 
               >
                 <span>Comunidade</span>
               </Link>
-
-              <button
-                type="button"
-                onClick={handleReplayIntro}
-                className="w-full flex items-center justify-center gap-1.5 p-2 rounded-xl text-white/60 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 text-[10px] transition-all cursor-pointer mt-1"
-              >
-                <RotateCcw className="w-3 h-3 text-white/70" />
-                <span>Rever Entrada</span>
-              </button>
             </div>
           )}
         </div>
