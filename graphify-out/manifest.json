@@ -870,9 +870,9 @@
     "semantic_hash": ""
   },
   "src/components/portal/LiquidGlassBackground.tsx": {
-    "mtime": 1797210822.8887603,
-    "seen": 1797210859.231024,
-    "ast_hash": "4583752f44e2dadfd8bb10d9a6e41d11",
+    "mtime": 1797257383.552059,
+    "seen": 1797257486.095229,
+    "ast_hash": "2ee81b85a0f5140c1c3b1494a5fc2950",
     "semantic_hash": ""
   },
   "src/components/portal/OriginalHeader.tsx": {
@@ -1290,9 +1290,9 @@
     "semantic_hash": ""
   },
   "src/components/portal/AlternatingHeroShaders.tsx": {
-    "mtime": 1797210822.8923419,
-    "seen": 1797210859.230887,
-    "ast_hash": "bb657144f7ef50635361ab4fee723d28",
+    "mtime": 1797257383.5515528,
+    "seen": 1797257486.094833,
+    "ast_hash": "7c6ae909a05b54bf4f047986885c2712",
     "semantic_hash": ""
   },
   "src/components/portal/UniversalSitemapModal.tsx": {
