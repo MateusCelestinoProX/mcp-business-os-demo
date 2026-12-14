@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import GridScanShader from '@/components/shaders/GridScanShader';
 import RippleGridShader from '@/components/shaders/RippleGridShader';
 
@@ -11,6 +11,13 @@ export function AlternatingHeroShaders() {
     { id: 0, name: 'GridScan Matrix', shortName: 'GridScan', label: '01' },
     { id: 1, name: 'Ripple Grid Wave', shortName: 'RippleGrid', label: '02' },
   ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveShader((prev) => (prev + 1) % shaderNames.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [shaderNames.length]);
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">

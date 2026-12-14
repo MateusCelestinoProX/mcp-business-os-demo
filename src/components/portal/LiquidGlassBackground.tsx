@@ -1,9 +1,36 @@
 'use client';
 
-import React from 'react';
-import LiquidChromeShader from '@/components/shaders/LiquidChromeShader';
+import React, { useEffect, useState } from 'react';
+import ShaderBackground, { ShaderBackgroundMode } from '@/components/shaders/ShaderBackground';
+
+const AUTO_CYCLE_SHADERS: ShaderBackgroundMode[] = [
+  'liquidchrome',
+  'linewaves',
+  'silk',
+  'balatro',
+  'ripple',
+  'gridscan',
+  'galaxy',
+  'beams',
+  'colorbends',
+  'lightning',
+  'terminal',
+];
+
+export const SHADER_CYCLE_INTERVAL_MS = 3000;
 
 export function LiquidGlassBackground() {
+  const [shaderIndex, setShaderIndex] = useState<number>(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setShaderIndex((prev) => (prev + 1) % AUTO_CYCLE_SHADERS.length);
+    }, SHADER_CYCLE_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, []);
+
+  const currentMode = AUTO_CYCLE_SHADERS[shaderIndex];
+
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#0c0003] [contain:strict]">
       {/* 1. Base da Piscina de Energia Vermelha Massiva (Profundidade Visceral Carmesim) */}
@@ -19,15 +46,13 @@ export function LiquidGlassBackground() {
         }}
       />
 
-      {/* 2. Shader WebGL OGL Real: Ondulação Viscosa de Cromo Líquido Carmesim Encorpado */}
-      <div className="absolute inset-0 opacity-75 mix-blend-screen pointer-events-none">
-        <LiquidChromeShader
-          baseColor="#ff073a"
+      {/* 2. Shader WebGL Real em Modo Contínuo (alterna a cada 3000ms) */}
+      <div className="absolute inset-0 opacity-75 mix-blend-screen pointer-events-none" data-active-shader={currentMode}>
+        <ShaderBackground
+          mode={currentMode}
+          colorHex="#ff073a"
           opacity={0.6}
-          speed={0.18}
-          amplitude={0.35}
-          frequencyX={2.0}
-          frequencyY={2.0}
+          fixed={false}
         />
       </div>
 
