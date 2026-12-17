@@ -128,16 +128,15 @@ export default function LineWavesShader({
     if (!container) return;
 
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const dpr = isMobile
-      ? Math.min(window.devicePixelRatio || 1, 1.2)
-      : Math.min(window.devicePixelRatio || 1, 1.5);
+    const __rawDpr = typeof window !== "undefined" ? (window.devicePixelRatio || 1) : 1;
+    const dpr = isMobile || __rawDpr > 1.5 ? 0.5 : 0.65;
     let renderer: Renderer;
     try {
       renderer = new Renderer({
         dpr,
         alpha: true,
         powerPreference: 'low-power',
-      });
+       antialias: false,});
     } catch {
       setHasWebGL(false);
       return;
@@ -202,9 +201,14 @@ export default function LineWavesShader({
     }
 
     let raf = 0;
+    let __ecoLastMs = 0;
     const loop = (time: number) => {
       raf = requestAnimationFrame(loop);
       if (!isVisible || document.hidden) return;
+      const __ecoNow = typeof time === 'number' ? time : performance.now();
+      const __ecoStep = (typeof document !== 'undefined' && document.hasFocus && !document.hasFocus()) ? 95 : 33.33;
+      if (__ecoNow - __ecoLastMs < __ecoStep) return;
+      __ecoLastMs = __ecoNow;
       program.uniforms.uTime.value = time * 0.001;
       renderer.render({ scene: mesh });
     };

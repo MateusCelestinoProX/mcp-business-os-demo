@@ -235,9 +235,8 @@ export default function Galaxy({
     if (!ctn) return;
 
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const dpr = isMobile
-      ? Math.min(window.devicePixelRatio || 1, 1.2)
-      : Math.min(window.devicePixelRatio || 1, 1.5);
+    const __rawDpr = typeof window !== "undefined" ? (window.devicePixelRatio || 1) : 1;
+    const dpr = isMobile || __rawDpr > 1.5 ? 0.5 : 0.65;
 
     let renderer: Renderer;
     try {
@@ -246,7 +245,7 @@ export default function Galaxy({
         alpha: transparent,
         premultipliedAlpha: false,
         powerPreference: 'low-power',
-      });
+       antialias: false,});
     } catch {
       setHasWebGL(false);
       return;
@@ -329,9 +328,14 @@ export default function Galaxy({
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
 
+    let __ecoLastMs = 0;
     function update(t: number) {
       animateId = requestAnimationFrame(update);
       if (!isVisible || document.hidden) return;
+      const __ecoNow = typeof t === 'number' ? t : performance.now();
+      const __ecoStep = (typeof document !== 'undefined' && document.hasFocus && !document.hasFocus()) ? 95 : 33.33;
+      if (__ecoNow - __ecoLastMs < __ecoStep) return;
+      __ecoLastMs = __ecoNow;
 
       if (!disableAnimation) {
         program.uniforms.uTime.value = t * 0.001;

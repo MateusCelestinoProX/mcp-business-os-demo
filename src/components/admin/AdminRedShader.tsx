@@ -177,15 +177,15 @@ export default function AdminRedShader({
 
     // Resolução calibrada para performance extrema e 120 FPS no mobile
     const isMobile = typeof window !== "undefined" && (window.innerWidth < 768 || /Android|iPhone|iPad/i.test(navigator.userAgent));
-    const dpr = isMobile ? 0.65 : Math.min(window.devicePixelRatio || 1, 1.25);
+    const dpr = isMobile ? 0.65 : ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65);
     let renderer: Renderer;
     try {
       renderer = new Renderer({
         dpr,
         alpha: true,
-        powerPreference: "high-performance",
+        powerPreference: 'low-power',
         premultipliedAlpha: false,
-      });
+       antialias: false,});
     } catch {
       setHasWebGL(false);
       return;
@@ -302,9 +302,14 @@ export default function AdminRedShader({
     document.addEventListener("visibilitychange", onVisibilityChange, { passive: true });
 
     let lastRenderTime = 0;
+    let __ecoLastMs = 0;
     const animate = (time: number) => {
       animationFrameId = requestAnimationFrame(animate);
       if (!isVisible) return;
+      const __ecoNow = typeof time === 'number' ? time : performance.now();
+      const __ecoStep = (typeof document !== 'undefined' && document.hasFocus && !document.hasFocus()) ? 95 : 33.33;
+      if (__ecoNow - __ecoLastMs < __ecoStep) return;
+      __ecoLastMs = __ecoNow;
 
       // Durante scroll rápido no mobile, suspende o render do shader para priorizar 120 FPS no compositor
       if (isScrolling && isMobile) return;

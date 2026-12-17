@@ -6661,7 +6661,7 @@
       "file_type": "code",
       "norm_label": "animate()",
       "source_file": "public/showcase/galaxy.js",
-      "source_location": "L106"
+      "source_location": "L107"
     },
     {
       "id": "public_showcase_singularity_initsingularity",
@@ -6685,7 +6685,7 @@
       "file_type": "code",
       "norm_label": "animate()",
       "source_file": "public/showcase/singularity.js",
-      "source_location": "L246"
+      "source_location": "L247"
     },
     {
       "id": "public_showcase_singularity_initsingularity_transition",
@@ -9109,7 +9109,7 @@
       "file_type": "code",
       "norm_label": "handlemouseleave()",
       "source_file": "src/components/shaders/Galaxy.tsx",
-      "source_location": "L365"
+      "source_location": "L369"
     },
     {
       "id": "src_components_shaders_galaxy_galaxy_handlemousemove",
@@ -9121,7 +9121,7 @@
       "file_type": "code",
       "norm_label": "handlemousemove()",
       "source_file": "src/components/shaders/Galaxy.tsx",
-      "source_location": "L356"
+      "source_location": "L360"
     },
     {
       "id": "src_components_shaders_galaxy_galaxy_resize",
@@ -9133,7 +9133,7 @@
       "file_type": "code",
       "norm_label": "resize()",
       "source_file": "src/components/shaders/Galaxy.tsx",
-      "source_location": "L267"
+      "source_location": "L266"
     },
     {
       "id": "src_components_shaders_galaxy_galaxy_update",
@@ -38828,7 +38828,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/BalatroShader.tsx",
-      "source_location": "L135",
+      "source_location": "L134",
       "weight": 1.0
     },
     {
@@ -38840,7 +38840,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/BalatroShader.tsx",
-      "source_location": "L194",
+      "source_location": "L198",
       "weight": 1.0
     },
     {
@@ -38960,7 +38960,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/CinematicCanvas.tsx",
-      "source_location": "L246",
+      "source_location": "L250",
       "weight": 1.0
     },
     {
@@ -38972,7 +38972,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/CinematicCanvas.tsx",
-      "source_location": "L328",
+      "source_location": "L332",
       "weight": 1.0
     },
     {
@@ -38996,7 +38996,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/ColorBends.tsx",
-      "source_location": "L368",
+      "source_location": "L371",
       "weight": 1.0
     },
     {
@@ -39008,7 +39008,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/FaultyTerminalShader.tsx",
-      "source_location": "L225",
+      "source_location": "L224",
       "weight": 1.0
     },
     {
@@ -39020,7 +39020,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/FaultyTerminalShader.tsx",
-      "source_location": "L296",
+      "source_location": "L300",
       "weight": 1.0
     },
     {
@@ -39068,7 +39068,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/GridScanShader.tsx",
-      "source_location": "L284",
+      "source_location": "L283",
       "weight": 1.0
     },
     {
@@ -39080,7 +39080,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/GridScanShader.tsx",
-      "source_location": "L429",
+      "source_location": "L432",
       "weight": 1.0
     },
     {
@@ -39092,7 +39092,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/LightningShader.tsx",
-      "source_location": "L202",
+      "source_location": "L201",
       "weight": 1.0
     },
     {
@@ -39128,7 +39128,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/LineWavesShader.tsx",
-      "source_location": "L173",
+      "source_location": "L172",
       "weight": 1.0
     },
     {
@@ -39140,7 +39140,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/LiquidChromeShader.tsx",
-      "source_location": "L108",
+      "source_location": "L107",
       "weight": 1.0
     },
     {
@@ -39164,7 +39164,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/RippleGridShader.tsx",
-      "source_location": "L240",
+      "source_location": "L244",
       "weight": 1.0
     },
     {
@@ -39236,7 +39236,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/shaders/SilkShader.tsx",
-      "source_location": "L112",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -40868,7 +40868,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "public/showcase/galaxy.js",
-      "source_location": "L106",
+      "source_location": "L107",
       "weight": 1.0
     },
     {
@@ -40880,7 +40880,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "public/showcase/singularity.js",
-      "source_location": "L246",
+      "source_location": "L247",
       "weight": 1.0
     },
     {
@@ -77940,7 +77940,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "src/components/shaders/Galaxy.tsx",
-      "source_location": "L281",
+      "source_location": "L280",
       "weight": 1.0
     },
     {
@@ -77952,7 +77952,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "src/components/shaders/Galaxy.tsx",
-      "source_location": "L353",
+      "source_location": "L357",
       "weight": 1.0
     },
     {
@@ -77964,7 +77964,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "src/components/shaders/Galaxy.tsx",
-      "source_location": "L370",
+      "source_location": "L374",
       "weight": 1.0
     },
     {
@@ -77976,7 +77976,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "src/components/shaders/Galaxy.tsx",
-      "source_location": "L371",
+      "source_location": "L375",
       "weight": 1.0
     },
     {
@@ -78149,5 +78149,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ab81f587101baef64ec5f1627c87a15568c6bcb5"
+  "built_at_commit": "7b13fbec49b9dd246233b16b704e19dbb26ceaab"
 }

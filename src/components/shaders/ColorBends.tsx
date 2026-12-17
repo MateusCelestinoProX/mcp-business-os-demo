@@ -212,7 +212,7 @@ export default function ColorBends({
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: false,
-        powerPreference: 'high-performance',
+        powerPreference: 'low-power',
         alpha: true,
       });
     } catch {
@@ -223,9 +223,8 @@ export default function ColorBends({
     rendererRef.current = renderer;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const dpr = isMobile
-      ? Math.min(window.devicePixelRatio || 1, 1.2)
-      : Math.min(window.devicePixelRatio || 1, 1.5);
+    const __rawDpr = typeof window !== "undefined" ? (window.devicePixelRatio || 1) : 1;
+    const dpr = isMobile || __rawDpr > 1.5 ? 0.5 : 0.65;
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x000000, transparent ? 0 : 1);
     renderer.domElement.style.width = '100%';
@@ -241,9 +240,8 @@ export default function ColorBends({
       const w = container.clientWidth || 1;
       const h = container.clientHeight || 1;
       const currentIsMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-      const currentDpr = currentIsMobile
-        ? Math.min(window.devicePixelRatio || 1, 1.2)
-        : Math.min(window.devicePixelRatio || 1, 1.5);
+      const __curRawDpr = typeof window !== "undefined" ? (window.devicePixelRatio || 1) : 1;
+      const currentDpr = currentIsMobile || __curRawDpr > 1.5 ? 0.5 : 0.65;
       renderer.setPixelRatio(currentDpr);
       renderer.setSize(w, h, false);
       material.uniforms.uCanvas.value.set(w, h);
@@ -280,9 +278,14 @@ export default function ColorBends({
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
 
+    let __ecoLastMs = 0;
     const loop = () => {
       rafRef.current = requestAnimationFrame(loop);
       if (!isVisible || document.hidden) return;
+      const __ecoNow = performance.now();
+      const __ecoStep = (typeof document !== 'undefined' && document.hasFocus && !document.hasFocus()) ? 95 : 33.33;
+      if (__ecoNow - __ecoLastMs < __ecoStep) return;
+      __ecoLastMs = __ecoNow;
 
       const dt = clock.getDelta();
       const elapsed = clock.elapsedTime;

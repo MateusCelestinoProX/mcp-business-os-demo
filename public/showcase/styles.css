@@ -102,8 +102,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .liquid-glass-strong {
   background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.07);
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
   position: relative;
@@ -242,8 +242,8 @@ h1, h2, h3, h4, h5, h6 {
 .nav-main.scrolled {
   padding: 12px 24px;
   background: rgba(8, 8, 12, 0.82);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
@@ -367,8 +367,8 @@ h1, h2, h3, h4, h5, h6 {
   right: 12px;
   z-index: 999;
   background: rgba(12, 12, 18, 0.95);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 24px;
   padding: 20px 16px;
@@ -2489,8 +2489,8 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   flex-direction: column;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
-  backdrop-filter: blur(32px) saturate(190%);
-  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
@@ -2734,8 +2734,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .deliverable-card {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 22px;
   padding: 28px;
@@ -2827,8 +2827,8 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 20px;
   overflow: hidden;
   background: rgba(10, 14, 26, 0.85);
-  backdrop-filter: blur(32px) saturate(190%);
-  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   display: flex;
@@ -2997,8 +2997,8 @@ html, body {
   height: 48px;
   z-index: 99990;
   background: rgba(6, 6, 12, 0.94);
-  backdrop-filter: blur(28px) saturate(210%);
-  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  backdrop-filter: blur(20px) saturate(210%);
+  -webkit-backdrop-filter: blur(20px) saturate(210%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 6px 25px rgba(0, 0, 0, 0.7);
   box-sizing: border-box;
@@ -3078,8 +3078,8 @@ html, body {
   padding-bottom: env(safe-area-inset-bottom);
   z-index: 99995;
   background: rgba(8, 8, 14, 0.94);
-  backdrop-filter: blur(30px) saturate(220%);
-  -webkit-backdrop-filter: blur(30px) saturate(220%);
+  backdrop-filter: blur(20px) saturate(220%);
+  -webkit-backdrop-filter: blur(20px) saturate(220%);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.85);
   box-sizing: border-box;
@@ -3223,8 +3223,8 @@ html, body {
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     background: rgba(8, 8, 14, 0.98) !important;
-    backdrop-filter: blur(35px) saturate(220%) !important;
-    -webkit-backdrop-filter: blur(35px) saturate(220%) !important;
+    backdrop-filter: blur(20px) saturate(220%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(220%) !important;
     border: none !important;
     border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95) !important;

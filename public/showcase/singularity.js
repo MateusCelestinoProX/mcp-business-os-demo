@@ -10,9 +10,9 @@ export function initSingularity(containerId) {
     const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 1000);
     camera.position.set(60, 30, 60);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'low-power', alpha: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.6;
     
@@ -243,7 +243,13 @@ export function initSingularity(containerId) {
 
     const clock = new THREE.Clock();
     let animationId;
+    let __ecoLastMs = 0;
     function animate() {
+      if (typeof document !== 'undefined' && document.hidden) { setTimeout(() => requestAnimationFrame(animate), 250); return; }
+      const __ecoNow = performance.now();
+      const __ecoStep = (typeof document !== 'undefined' && document.hasFocus && !document.hasFocus()) ? 95 : 33.33;
+      if (__ecoNow - __ecoLastMs < __ecoStep) { animationId = requestAnimationFrame(animate); return; }
+      __ecoLastMs = __ecoNow;
         const time = clock.getElapsedTime();
         diskMaterial.uniforms.uTime.value = time;
         auraMat.uniforms.uTime.value = time;

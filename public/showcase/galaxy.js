@@ -11,9 +11,9 @@ export function initGalaxy(containerId) {
     camera.position.set(0, 5, 10);
     camera.lookAt(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true , powerPreference: 'low-power'});
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65));
     
     const canvas = renderer.domElement;
     canvas.style.position = 'absolute';
@@ -103,7 +103,13 @@ export function initGalaxy(containerId) {
 
     const clock = new THREE.Clock();
 
+    let __ecoLastMs = 0;
     function animate() {
+      if (typeof document !== 'undefined' && document.hidden) { setTimeout(() => requestAnimationFrame(animate), 250); return; }
+      const __ecoNow = performance.now();
+      const __ecoStep = (typeof document !== 'undefined' && document.hasFocus && !document.hasFocus()) ? 95 : 33.33;
+      if (__ecoNow - __ecoLastMs < __ecoStep) { requestAnimationFrame(animate); return; }
+      __ecoLastMs = __ecoNow;
         const elapsedTime = clock.getElapsedTime();
         
         if (points) {

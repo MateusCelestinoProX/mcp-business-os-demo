@@ -165,9 +165,8 @@ export default function CinematicCanvas({
     const resize = () => {
       if (!canvas) return;
       const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-      const dpr = isMobile
-        ? Math.min(window.devicePixelRatio || 1, 1.2)
-        : Math.min(window.devicePixelRatio || 1, 1.5);
+      const __rawDpr = typeof window !== "undefined" ? (window.devicePixelRatio || 1) : 1;
+    const dpr = isMobile || __rawDpr > 1.5 ? 0.5 : 0.65;
       canvas.width = (canvas.parentElement?.clientWidth || window.innerWidth) * dpr;
       canvas.height = (canvas.parentElement?.clientHeight || window.innerHeight) * dpr;
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -229,9 +228,14 @@ export default function CinematicCanvas({
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
 
+    let __ecoLastMs = 0;
     const render = (timestamp: number) => {
       animFrameId = requestAnimationFrame(render);
       if (!isVisible || document.hidden) return;
+      const __ecoNow = typeof timestamp === 'number' ? timestamp : performance.now();
+      const __ecoStep = (typeof document !== 'undefined' && document.hasFocus && !document.hasFocus()) ? 95 : 33.33;
+      if (__ecoNow - __ecoLastMs < __ecoStep) return;
+      __ecoLastMs = __ecoNow;
 
       const dt = (timestamp - lastTime) * 0.001;
       lastTime = timestamp;

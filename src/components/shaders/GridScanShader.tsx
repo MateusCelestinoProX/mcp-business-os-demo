@@ -250,16 +250,15 @@ export default function GridScanShader({
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+      renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' });
     } catch {
       setHasWebGL(false);
       return;
     }
 
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const dpr = isMobile
-      ? Math.min(window.devicePixelRatio || 1, 1.2)
-      : Math.min(window.devicePixelRatio || 1, 1.5);
+    const __rawDpr = typeof window !== "undefined" ? (window.devicePixelRatio || 1) : 1;
+    const dpr = isMobile || __rawDpr > 1.5 ? 0.5 : 0.65;
     renderer.setPixelRatio(dpr);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
@@ -336,9 +335,8 @@ export default function GridScanShader({
       const w = container.clientWidth || window.innerWidth || 1;
       const h = container.clientHeight || window.innerHeight || 1;
       const currentIsMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-      const currentDpr = currentIsMobile
-        ? Math.min(window.devicePixelRatio || 1, 1.2)
-        : Math.min(window.devicePixelRatio || 1, 1.5);
+      const __curRawDpr = typeof window !== "undefined" ? (window.devicePixelRatio || 1) : 1;
+      const currentDpr = currentIsMobile || __curRawDpr > 1.5 ? 0.5 : 0.65;
       renderer.setPixelRatio(currentDpr);
       renderer.setSize(w, h);
       material.uniforms.iResolution.value.set(w, h, renderer.getPixelRatio());
@@ -416,9 +414,14 @@ export default function GridScanShader({
 
     let last = performance.now();
     let raf = 0;
+    let __ecoLastMs = 0;
     const loop = () => {
       raf = requestAnimationFrame(loop);
       if (!isVisible || document.hidden) return;
+      const __ecoNow = performance.now();
+      const __ecoStep = (typeof document !== 'undefined' && document.hasFocus && !document.hasFocus()) ? 95 : 33.33;
+      if (__ecoNow - __ecoLastMs < __ecoStep) return;
+      __ecoLastMs = __ecoNow;
 
       const now = performance.now();
       const dt = Math.min((now - last) / 1000, 0.1);

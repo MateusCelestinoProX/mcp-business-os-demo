@@ -42,16 +42,15 @@ export default function RippleGridShader({
     const rgb = hexToRgb(gridColor);
 
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const dpr = isMobile
-      ? Math.min(window.devicePixelRatio || 1, 1.2)
-      : Math.min(window.devicePixelRatio || 1, 1.5);
+    const __rawDpr = typeof window !== "undefined" ? (window.devicePixelRatio || 1) : 1;
+    const dpr = isMobile || __rawDpr > 1.5 ? 0.5 : 0.65;
     let renderer: Renderer;
     try {
       renderer = new Renderer({
         dpr,
         alpha: true,
         powerPreference: 'low-power'
-      });
+      , antialias: false});
     } catch (e) {
       setHasWebGL(false);
       return;
@@ -207,10 +206,15 @@ export default function RippleGridShader({
     }
 
     let raf = 0;
+    let __ecoLastMs = 0;
     const loop = (time: number) => {
       if (isDestroyed) return;
       raf = requestAnimationFrame(loop);
       if (!isVisible || document.hidden) return;
+      const __ecoNow = typeof time === 'number' ? time : performance.now();
+      const __ecoStep = (typeof document !== 'undefined' && document.hasFocus && !document.hasFocus()) ? 95 : 33.33;
+      if (__ecoNow - __ecoLastMs < __ecoStep) return;
+      __ecoLastMs = __ecoNow;
       if (!gl || (gl.isContextLost && gl.isContextLost())) return;
 
       try {

@@ -34,9 +34,8 @@ export default function LightningShader({
     if (!container) return;
 
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const dpr = isMobile
-      ? Math.min(window.devicePixelRatio || 1, 1.2)
-      : Math.min(window.devicePixelRatio || 1, 1.5);
+    const __rawDpr = typeof window !== "undefined" ? (window.devicePixelRatio || 1) : 1;
+    const dpr = isMobile || __rawDpr > 1.5 ? 0.5 : 0.65;
     let renderer: Renderer;
     try {
       renderer = new Renderer({
@@ -44,7 +43,7 @@ export default function LightningShader({
         alpha: true,
         premultipliedAlpha: false,
         powerPreference: 'low-power'
-      });
+      , antialias: false});
     } catch (e) {
       setHasWebGL(false);
       return;

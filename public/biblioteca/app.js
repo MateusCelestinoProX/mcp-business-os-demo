@@ -1227,8 +1227,8 @@
     function createGLContext(canvasId) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return null;
-      const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: false }) ||
-                 canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false });
+      const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: false , powerPreference: 'low-power'}) ||
+                 canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false , powerPreference: 'low-power'});
       if (!gl) return null;
       return { canvas, gl };
     }
@@ -1802,7 +1802,7 @@
         float maxDist = 18.0;
         float glowAccum = 0.0;
 
-        for (int i = 0; i < 48; i++) {
+        for (int i = 0; i < 28; i++) {
           vec3 pos = ro + rd * t;
           vec2 resM = map(pos, time);
           float d = resM.x;
@@ -2234,7 +2234,13 @@
       isPageVisible = !document.hidden;
     });
 
+    let __ecoLastMs = 0;
     function masterAnimLoop(now) {
+      if (typeof document !== 'undefined' && document.hidden) { setTimeout(() => requestAnimationFrame(masterAnimLoop), 250); return; }
+      const __ecoNow = (typeof now === 'number' ? now : performance.now());
+      const __ecoStep = (typeof document !== 'undefined' && document.hasFocus && !document.hasFocus()) ? 95 : 33.33;
+      if (__ecoNow - __ecoLastMs < __ecoStep) { requestAnimationFrame(masterAnimLoop); return; }
+      __ecoLastMs = __ecoNow;
       if (isPageVisible) {
         if (typeof renderers[activeIndex] === 'function') {
           renderers[activeIndex](now);

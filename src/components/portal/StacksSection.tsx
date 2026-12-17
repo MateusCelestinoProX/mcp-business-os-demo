@@ -212,8 +212,14 @@ export function StacksSection() {
     drawFrame();
 
     let rafId = 0;
+    let __ecoLastMs = 0;
     const loop = () => {
       rafId = window.requestAnimationFrame(loop);
+      if (typeof document !== 'undefined' && document.hidden) return;
+      const __ecoNow = performance.now();
+      const __ecoStep = (typeof document !== 'undefined' && document.hasFocus && !document.hasFocus()) ? 95 : 33.33;
+      if (__ecoNow - __ecoLastMs < __ecoStep) return;
+      __ecoLastMs = __ecoNow;
       if (!isVisible || document.hidden || prefersReducedMotion) return;
       drawFrame();
     };

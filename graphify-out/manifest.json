@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "src/components/shaders/ColorBends.tsx": {
-    "mtime": 1796512362.990749,
-    "seen": 1796512850.5103,
-    "ast_hash": "6cb38283b7d80d806ba551d7cf657301",
+    "mtime": 1797517573.119952,
+    "seen": 1797517821.658838,
+    "ast_hash": "1f54c811ad19f9e864c06fef940f5b25",
     "semantic_hash": ""
   },
   "src/components/ui/Badge.tsx": {
@@ -492,9 +492,9 @@
     "semantic_hash": ""
   },
   "src/components/shaders/Galaxy.tsx": {
-    "mtime": 1796512362.9911926,
-    "seen": 1796512850.510302,
-    "ast_hash": "cbc7d61947d8f7dcfd7a1aa7a43bfd9d",
+    "mtime": 1797517573.1170127,
+    "seen": 1797517821.658842,
+    "ast_hash": "b5c6caeedd78457045176a939b6032ad",
     "semantic_hash": ""
   },
   "src/lib/db/seed.ts": {
@@ -564,9 +564,9 @@
     "semantic_hash": ""
   },
   "src/components/shaders/CinematicCanvas.tsx": {
-    "mtime": 1796512362.9905503,
-    "seen": 1796512850.510299,
-    "ast_hash": "387897544f07c2e1d3f827378026d3e2",
+    "mtime": 1797517573.1150057,
+    "seen": 1797517821.658837,
+    "ast_hash": "9a0ec033a1241fba37b21d11e148d1cb",
     "semantic_hash": ""
   },
   "src/components/shaders/ShaderTransitionZone.tsx": {
@@ -594,9 +594,9 @@
     "semantic_hash": ""
   },
   "src/components/shaders/GridScanShader.tsx": {
-    "mtime": 1796512362.9912949,
-    "seen": 1796512850.510303,
-    "ast_hash": "e3fbebb6561888ff729dffb7e7f8d04b",
+    "mtime": 1797517573.1182177,
+    "seen": 1797517821.6588428,
+    "ast_hash": "dbe5709ede09e05e79a1ea4794f04a6e",
     "semantic_hash": ""
   },
   "src/lib/articles.ts": {
@@ -630,21 +630,21 @@
     "semantic_hash": ""
   },
   "src/components/shaders/BalatroShader.tsx": {
-    "mtime": 1796512362.990032,
-    "seen": 1796512850.510297,
-    "ast_hash": "980e71d0ba1985603de14ba9b14f18a0",
+    "mtime": 1797517573.1231565,
+    "seen": 1797517821.6586828,
+    "ast_hash": "f7bfb6d2abd051fd2b4e3887f3225a51",
     "semantic_hash": ""
   },
   "src/components/shaders/LightningShader.tsx": {
-    "mtime": 1796512362.9914603,
-    "seen": 1796512850.510304,
-    "ast_hash": "88f6f0d8d5f085055c68314cec8e4c1c",
+    "mtime": 1797517573.1222708,
+    "seen": 1797517821.658845,
+    "ast_hash": "a342e214e25b4718649d9386002c237d",
     "semantic_hash": ""
   },
   "src/components/shaders/RippleGridShader.tsx": {
-    "mtime": 1796512362.9919662,
-    "seen": 1796512850.5103061,
-    "ast_hash": "184e73bb91e0318a3a6726539a8bf16a",
+    "mtime": 1797517573.1206408,
+    "seen": 1797517821.658849,
+    "ast_hash": "25a72d115932a9a86558556b7bd28112",
     "semantic_hash": ""
   },
   "src/components/shaders/ShaderBackground.tsx": {
@@ -678,9 +678,9 @@
     "semantic_hash": ""
   },
   "src/components/shaders/FaultyTerminalShader.tsx": {
-    "mtime": 1796512362.990969,
-    "seen": 1796512850.5103009,
-    "ast_hash": "125872deb6697d2538931766a0252677",
+    "mtime": 1797517573.1214187,
+    "seen": 1797517821.6588402,
+    "ast_hash": "8cddaaa6638c47abe822792297888723",
     "semantic_hash": ""
   },
   "src/components/shaders/index.ts": {
@@ -978,21 +978,21 @@
     "semantic_hash": ""
   },
   "src/components/shaders/LineWavesShader.tsx": {
-    "mtime": 1796512362.9915967,
-    "seen": 1796512850.510305,
-    "ast_hash": "ae4681c18699c71165efd65a69a8faf4",
+    "mtime": 1797517573.1219196,
+    "seen": 1797517821.658847,
+    "ast_hash": "7dcc999fe4030d0b51af995530d9936c",
     "semantic_hash": ""
   },
   "src/components/shaders/LiquidChromeShader.tsx": {
-    "mtime": 1796512362.9917424,
-    "seen": 1796512850.5103061,
-    "ast_hash": "cdef1ab4783ef109b80ad4c7c8eae2fe",
+    "mtime": 1797517573.11606,
+    "seen": 1797517821.658848,
+    "ast_hash": "7b89e290a1116315db16a5dbc64771ff",
     "semantic_hash": ""
   },
   "src/components/shaders/SilkShader.tsx": {
-    "mtime": 1796512362.9925766,
-    "seen": 1796512850.51031,
-    "ast_hash": "14684e097733b0130a809136c1582a3a",
+    "mtime": 1797517573.1157165,
+    "seen": 1797517821.6590898,
+    "ast_hash": "b66212b0e82debb11b4dc752fe0944da",
     "semantic_hash": ""
   },
   "src/app/api/finance/route.ts": {
@@ -1164,9 +1164,9 @@
     "semantic_hash": ""
   },
   "src/components/admin/AdminRedShader.tsx": {
-    "mtime": 1796512362.9793556,
-    "seen": 1796512850.51025,
-    "ast_hash": "9450a72741f7b59fef01831e3a318809",
+    "mtime": 1797517573.1116502,
+    "seen": 1797517821.6512551,
+    "ast_hash": "fcf6757dd9278d74c47d4e9b6f920140",
     "semantic_hash": ""
   },
   "src/lib/auth/admin-guard.ts": {
@@ -1302,9 +1302,9 @@
     "semantic_hash": ""
   },
   "public/showcase/galaxy.js": {
-    "mtime": 1796512362.8724942,
-    "seen": 1796512850.510165,
-    "ast_hash": "05712b2af5620e530983f6ea27c29814",
+    "mtime": 1797517737.1683211,
+    "seen": 1797517821.646027,
+    "ast_hash": "c0ff3602d9b889af8d9b0d7e849c2075",
     "semantic_hash": ""
   },
   "public/showcase/script.js": {
@@ -1314,9 +1314,9 @@
     "semantic_hash": ""
   },
   "public/showcase/singularity.js": {
-    "mtime": 1796512362.8740637,
-    "seen": 1796512850.5101671,
-    "ast_hash": "64e8fc02f6a9fc24a85c7321fb0f4260",
+    "mtime": 1797517737.1685731,
+    "seen": 1797517821.646058,
+    "ast_hash": "a23e36e2d8895f9961bcf82b83a53f72",
     "semantic_hash": ""
   },
   "public/showcase/contact page/index.html": {
@@ -1848,9 +1848,9 @@
     "semantic_hash": ""
   },
   "src/components/portal/StacksSection.tsx": {
-    "mtime": 1796512362.989526,
-    "seen": 1796512850.510294,
-    "ast_hash": "a0e9702685386e6b21f8c3920212c776",
+    "mtime": 1797517573.104237,
+    "seen": 1797517821.658559,
+    "ast_hash": "977094c942f6c3e70d1412b2f8c5c3ad",
     "semantic_hash": ""
   },
   "public/assets/squad_mateus.webp": {
