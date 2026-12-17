@@ -10,23 +10,109 @@ let currentActiveType = null;
 let currentBgSession = 0;
 
 export const getOptimizedDPR = () => {
-  // Calibração de hardware: 0.6 em Retina/Displays 4K e 0.75 em Desktop padrão
-  // Proporciona visual Liquid Glass perfeito e economiza mais de 70% de processamento da GPU
   if (typeof window !== 'undefined') {
+    try {
+      const override = parseFloat(localStorage.getItem('feishin_shader_dpr') || '');
+      if (Number.isFinite(override) && override > 0) {
+        return Math.min(2.0, Math.max(0.25, override));
+      }
+    } catch (e) {}
     const dpr = window.devicePixelRatio || 1;
-    if (dpr > 1.5) return 0.6;
-    return 0.75;
+    const isMobile = (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) || window.innerWidth < 768;
+    if (isMobile) {
+      return dpr > 1.5 ? 0.65 : 0.85;
+    }
+    return dpr > 1.5 ? 0.5 : 0.65;
   }
-  return 0.6;
+  return 0.65;
 };
 
 let isTabVisible = typeof document !== 'undefined' ? !document.hidden : true;
+let isWindowFocused = typeof document !== 'undefined' && typeof document.hasFocus === 'function' ? document.hasFocus() : true;
 let isUserScrollingFast = false;
 let scrollEndTimer = null;
+const pendingResumeCallbacks = new Set();
+
+const readSavedFps = () => {
+  if (typeof window === 'undefined') return 30;
+  try {
+    const saved = parseFloat(localStorage.getItem('feishin_shader_fps') || '');
+    if (Number.isFinite(saved) && saved >= 1 && saved <= 120) return saved;
+  } catch (e) {}
+  return 30;
+};
+
+let targetBgFps = readSavedFps();
+let bgFrameInterval = 1000 / targetBgFps;
+
+const isEngineSuspended = () => {
+  if (!isTabVisible) return true;
+  if (typeof window !== 'undefined') {
+    if (window.__PAUSE_WEBGL_SHADERS__) return true;
+    if (window.__MODAL_OPEN_PAUSE__) return true;
+  }
+  return false;
+};
+
+const flushPendingResumes = () => {
+  if (isEngineSuspended() || pendingResumeCallbacks.size === 0) return;
+  const callbacks = Array.from(pendingResumeCallbacks);
+  pendingResumeCallbacks.clear();
+  for (let i = 0; i < callbacks.length; i++) {
+    try { callbacks[i](); } catch (e) {}
+  }
+};
+
+if (typeof window !== 'undefined') {
+  window.__SET_SHADER_FPS__ = (fps) => {
+    const parsed = Number(fps);
+    if (!Number.isFinite(parsed) || parsed < 1 || parsed > 120) return targetBgFps;
+    targetBgFps = parsed;
+    bgFrameInterval = 1000 / targetBgFps;
+    try { localStorage.setItem('feishin_shader_fps', String(parsed)); } catch (e) {}
+    flushPendingResumes();
+    return targetBgFps;
+  };
+  window.__RESUME_WEBGL_SHADERS__ = flushPendingResumes;
+}
 
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
     isTabVisible = !document.hidden;
+    if (isTabVisible) flushPendingResumes();
+  }, { passive: true });
+
+  window.addEventListener('focus', () => {
+    isWindowFocused = true;
+    flushPendingResumes();
+  }, { passive: true });
+
+  window.addEventListener('blur', () => {
+    isWindowFocused = false;
+    flushPendingResumes();
+  }, { passive: true });
+
+  // Suporte a eventos IPC Electron (window-visibility-state / window-focus-state) quando presentes
+  const ipcBridge = window.electronAPI || window.electron || window.ipcRenderer;
+  if (ipcBridge && typeof ipcBridge.on === 'function') {
+    try {
+      ipcBridge.on('window-visibility-state', (_e, visible) => {
+        isTabVisible = Boolean(visible);
+        if (isTabVisible) flushPendingResumes();
+      });
+      ipcBridge.on('window-focus-state', (_e, focused) => {
+        isWindowFocused = Boolean(focused);
+        flushPendingResumes();
+      });
+    } catch (e) {}
+  }
+  window.addEventListener('window-visibility-state', (e) => {
+    if (e && e.detail !== undefined) isTabVisible = Boolean(e.detail);
+    if (isTabVisible) flushPendingResumes();
+  }, { passive: true });
+  window.addEventListener('window-focus-state', (e) => {
+    if (e && e.detail !== undefined) isWindowFocused = Boolean(e.detail);
+    flushPendingResumes();
   }, { passive: true });
 
   window.addEventListener('scroll', () => {
@@ -38,20 +124,9 @@ if (typeof document !== 'undefined') {
   }, { passive: true });
 }
 
-// Universal hardware-efficient RAF throttler for all 31 shaders (60 FPS cap, 0% CPU on hidden tab / modal pause)
-const nativeRAF = (typeof window !== 'undefined' ? window.requestAnimationFrame.bind(window) : (cb) => setTimeout(cb, 16));
+// Universal hardware-efficient RAF throttler (30 FPS active cap, ~10.5 FPS blurred, 0 FPS hidden/paused via event-driven resume)
+const nativeRAF = (typeof window !== 'undefined' ? window.requestAnimationFrame.bind(window) : (cb) => setTimeout(cb, 33));
 let lastBgFrameGlobal = 0;
-const TARGET_BG_FPS = 60;
-const BG_FRAME_INTERVAL = 1000 / TARGET_BG_FPS;
-
-const isEngineSuspended = () => {
-  if (!isTabVisible) return true;
-  if (typeof window !== 'undefined') {
-    if (window.__PAUSE_WEBGL_SHADERS__) return true;
-    if (window.__MODAL_OPEN_PAUSE__) return true;
-  }
-  return false;
-};
 
 const requestAnimationFrame = (callback) => {
   const session = currentBgSession;
@@ -59,25 +134,22 @@ const requestAnimationFrame = (callback) => {
     // 1. Eliminação imediata de loops zumbis de fundos anteriores
     if (session !== currentBgSession) return;
 
-    // 2. Pausa completa (0% CPU/GPU) se a aba estiver oculta ou suspensa
+    // 2. Pausa completa event-driven (0% CPU/GPU) se a aba estiver oculta ou suspensa
     if (isEngineSuspended()) {
-      setTimeout(() => {
+      pendingResumeCallbacks.add(() => {
         if (session === currentBgSession) {
           requestAnimationFrame(callback);
         }
-      }, 250);
+      });
       return;
     }
 
-    // 3. Regulação de taxa de quadros (suavização adaptativa no fast scroll)
-    const effectiveInterval = isUserScrollingFast ? 33.3 : BG_FRAME_INTERVAL;
+    // 3. Regulação de taxa de quadros: 30 FPS ativo (overrideável), 95ms (~10.5 FPS) sem foco
+    const baseInterval = isWindowFocused ? bgFrameInterval : 95;
+    const effectiveInterval = isUserScrollingFast ? Math.max(baseInterval, 33.33) : baseInterval;
     const delta = time - lastBgFrameGlobal;
     if (delta < effectiveInterval) {
-      nativeRAF((nextTime) => {
-        if (session === currentBgSession) {
-          callback(nextTime);
-        }
-      });
+      requestAnimationFrame(callback);
       return;
     }
     lastBgFrameGlobal = time;
@@ -85,10 +157,9 @@ const requestAnimationFrame = (callback) => {
   });
 };
 
-export const runAdaptiveAnimation = (renderFn, targetFps = 60) => {
+export const runAdaptiveAnimation = (renderFn, targetFps = 30) => {
   let rafId = 0;
   let lastFrameTime = 0;
-  const frameInterval = 1000 / targetFps;
   let running = true;
   const session = currentBgSession;
 
@@ -98,8 +169,10 @@ export const runAdaptiveAnimation = (renderFn, targetFps = 60) => {
 
     if (isEngineSuspended()) return;
 
+    const cappedFps = Math.min(targetFps, targetBgFps);
+    const frameInterval = isWindowFocused ? (1000 / cappedFps) : 95;
+    const effectiveInterval = isUserScrollingFast ? Math.max(frameInterval, 33.33) : frameInterval;
     const delta = now - lastFrameTime;
-    const effectiveInterval = isUserScrollingFast ? (frameInterval * 2.0) : frameInterval;
 
     if (delta >= effectiveInterval) {
       lastFrameTime = now - (delta % effectiveInterval);
@@ -451,8 +524,9 @@ function initSideRays(ctn, opts = {}) {
 
   const renderer = new Renderer({
     dpr: getOptimizedDPR(),
-    alpha: true
-  });
+    alpha: true,
+    powerPreference: 'low-power',
+    antialias: false});
   const gl = renderer.gl;
   gl.canvas.style.width = '100%';
   gl.canvas.style.height = '100%';
@@ -994,8 +1068,8 @@ function initFerrofluid(ctn, opts = {}) {
   const renderer = new Renderer({
     dpr: getOptimizedDPR(),
     alpha: true,
-    antialias: true
-  });
+    antialias: false,
+    powerPreference: 'low-power'});
   const gl = renderer.gl;
   const canvas = gl.canvas;
   gl.clearColor(0, 0, 0, 0);
@@ -1423,7 +1497,7 @@ function initSoftAurora(container, opts = {}) {
   }
   `;
 
-  const renderer = new Renderer({ dpr: getOptimizedDPR(), alpha: true, premultipliedAlpha: false });
+  const renderer = new Renderer({ dpr: getOptimizedDPR(), alpha: true, premultipliedAlpha: false, powerPreference: 'low-power', antialias: false });
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas;
@@ -1629,8 +1703,9 @@ function initParticles(container, opts = {}) {
   const renderer = new Renderer({
     dpr: getOptimizedDPR(),
     depth: false,
-    alpha: true
-  });
+    alpha: true,
+    powerPreference: 'low-power',
+    antialias: false});
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas;
@@ -1936,8 +2011,8 @@ function initGhostFibers(container, opts = {}) {
   const renderer = new Renderer({
     dpr: getOptimizedDPR(),
     alpha: false,
-    antialias: false
-  });
+    antialias: false,
+    powerPreference: 'low-power'});
   const gl = renderer.gl;
   const canvas = gl.canvas;
   canvas.style.position = 'absolute';
@@ -2362,8 +2437,9 @@ function initDarkVeil(ctn, opts = {}) {
 
   const renderer = new Renderer({
     dpr: getOptimizedDPR(),
-    alpha: true
-  });
+    alpha: true,
+    powerPreference: 'low-power',
+    antialias: false});
 
   const gl = renderer.gl;
   gl.canvas.style.width = '100%';
@@ -3224,8 +3300,8 @@ function initWebThreads(container, opts = {}) {
 
   const renderer = new Renderer({
     webgl: 2, alpha: true, premultipliedAlpha: true, antialias: false,
-    dpr: getOptimizedDPR()
-  });
+    dpr: getOptimizedDPR(),
+    powerPreference: 'low-power'});
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas;
@@ -3443,8 +3519,8 @@ function initTopography(container, opts = {}) {
 
   const renderer = new Renderer({
     webgl: 2, alpha: true, premultipliedAlpha: true, antialias: false,
-    dpr: getOptimizedDPR()
-  });
+    dpr: getOptimizedDPR(),
+    powerPreference: 'low-power'});
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas;
@@ -3964,8 +4040,8 @@ function initFaultyTerminal(container, opts = {}) {
   }
   `;
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const renderer = new Renderer({ dpr });
+  const dpr = getOptimizedDPR();
+  const renderer = new Renderer({ dpr, antialias: false, powerPreference: 'low-power' });
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 1);
   const canvas = gl.canvas;
@@ -4328,9 +4404,9 @@ function initMorphSlider(container, opts = {}) {
 
   const renderer = new Renderer({
     alpha: false,
-    antialias: true,
-    dpr: getOptimizedDPR()
-  });
+    antialias: false,
+    dpr: getOptimizedDPR(),
+    powerPreference: 'low-power'});
   const gl = renderer.gl;
   gl.clearColor(0.03, 0.03, 0.04, 1);
 
@@ -4513,8 +4589,8 @@ function initAntigravity(container, opts = {}) {
   const camera = new THREE_LIB.PerspectiveCamera(35, 1, 0.1, 1000);
   camera.position.set(0, 0, 50);
 
-  const renderer = new THREE_LIB.WebGLRenderer({ alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const renderer = new THREE_LIB.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
+  renderer.setPixelRatio(getOptimizedDPR());
   const canvas = renderer.domElement;
   canvas.style.position = 'absolute';
   canvas.style.inset = '0';
@@ -5034,7 +5110,7 @@ function initPlasma(container, opts = {}) {
   }
   `;
 
-  const renderer = new Renderer({ alpha: true, antialias: false, dpr: getOptimizedDPR() });
+  const renderer = new Renderer({ alpha: true, antialias: false, dpr: getOptimizedDPR(), powerPreference: 'low-power' });
   const gl = renderer.gl;
   const canvas = gl.canvas;
   canvas.style.position = 'absolute';
@@ -5202,9 +5278,9 @@ function initLiquidEther(container, opts = {}) {
       }
       init(container) {
         this.container = container;
-        this.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        this.pixelRatio = getOptimizedDPR();
         this.resize();
-        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        this.renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' });
         this.renderer.autoClear = false;
         this.renderer.setClearColor(new THREE.Color(0x000000), 0);
         this.renderer.setPixelRatio(this.pixelRatio);
@@ -6404,7 +6480,7 @@ function initOrb(container, opts = {}) {
     }
   `;
 
-  const renderer = new Renderer({ dpr: getOptimizedDPR(), alpha: true, premultipliedAlpha: false });
+  const renderer = new Renderer({ dpr: getOptimizedDPR(), alpha: true, premultipliedAlpha: false, powerPreference: 'low-power', antialias: false });
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas;
@@ -6627,7 +6703,7 @@ function initPrism(container, opts = {}) {
   }
   `;
 
-  const renderer = new Renderer({ alpha: true, antialias: false, dpr: getOptimizedDPR() });
+  const renderer = new Renderer({ alpha: true, antialias: false, dpr: getOptimizedDPR(), powerPreference: 'low-power' });
   const gl = renderer.gl;
   const canvas = gl.canvas;
   canvas.style.position = 'absolute';
@@ -6786,7 +6862,7 @@ function initPrismaticBurst(container, opts = {}) {
     vec3 ang = vec3(t * 0.31, t * 0.21, t * 0.17);
     mat3 rot3dMat = rotZ(ang.z) * rotY(ang.y) * rotX(ang.x);
 
-    for (int i = 0; i < 40; ++i) {
+    for (int i = 0; i < 24; ++i) {
       vec3 P = marchT * dir;
       P.z -= 2.0;
       float rad = length(P);
@@ -6794,6 +6870,7 @@ function initPrismaticBurst(container, opts = {}) {
       Pl = rot3dMat * Pl;
 
       float stepLen = min(rad - 0.3, n * 0.08) + 0.1;
+      stepLen *= 1.45;
       float grow = smoothstep(0.35, 3.0, marchT);
       float a1 = amp * grow * bendAngle(Pl * 0.6, t);
       vec3 Pb = Pl;
@@ -6817,7 +6894,7 @@ function initPrismaticBurst(container, opts = {}) {
   }
   `;
 
-  const renderer = new Renderer({ alpha: false, antialias: false, dpr: getOptimizedDPR() });
+  const renderer = new Renderer({ alpha: false, antialias: false, dpr: getOptimizedDPR(), powerPreference: 'low-power' });
   const gl = renderer.gl;
   const canvas = gl.canvas;
   canvas.style.position = 'absolute';
@@ -7478,7 +7555,7 @@ float cnoise(vec3 P){
   const camera = new THREE_LIB.PerspectiveCamera(30, 1, 0.1, 1000);
   camera.position.set(0, 0, 20);
 
-  const renderer = new THREE_LIB.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE_LIB.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(getOptimizedDPR());
   renderer.domElement.style.width = '100%';
   renderer.domElement.style.height = '100%';
@@ -7871,7 +7948,7 @@ void main() {
   const camera = new THREE_LIB.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   camera.position.z = 1;
 
-  const renderer = new THREE_LIB.WebGLRenderer({ antialias: true, alpha: false });
+  const renderer = new THREE_LIB.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'low-power' });
   renderer.setPixelRatio(getOptimizedDPR());
   renderer.domElement.style.width = '100%';
   renderer.domElement.style.height = '100%';
@@ -8136,7 +8213,7 @@ void main() {
   const camera = new THREE_LIB.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   camera.position.z = 1;
 
-  const renderer = new THREE_LIB.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE_LIB.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(getOptimizedDPR());
   renderer.domElement.style.width = '100%';
   renderer.domElement.style.height = '100%';
@@ -8317,7 +8394,7 @@ void main() {
 }
 `;
 
-  const renderer = new Renderer({ alpha: true, premultipliedAlpha: false, dpr: getOptimizedDPR() });
+  const renderer = new Renderer({ alpha: true, premultipliedAlpha: false, dpr: getOptimizedDPR(), powerPreference: 'low-power', antialias: false });
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
 
@@ -8463,8 +8540,9 @@ function initRippleGrid(container, opts = {}) {
 
   const renderer = new Renderer({
     dpr: getOptimizedDPR(),
-    alpha: true
-  });
+    alpha: true,
+    powerPreference: 'low-power',
+    antialias: false});
   const gl = renderer.gl;
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -8895,7 +8973,7 @@ void main(){
 `;
 
   const renderer = new THREE_LIB.WebGLRenderer({
-    antialias: true,
+    antialias: false,
     alpha: true,
     powerPreference: 'low-power'
   });
@@ -9104,7 +9182,7 @@ void main() {
 }
 `;
 
-  const renderer = new THREE_LIB.WebGLRenderer({ alpha: true });
+  const renderer = new THREE_LIB.WebGLRenderer({ alpha: true, powerPreference: 'low-power', antialias: false });
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(getOptimizedDPR());
   renderer.domElement.style.width = '100%';
@@ -9575,7 +9653,7 @@ void main(){
 }
 `;
 
-  const renderer = new THREE_LIB.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE_LIB.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(getOptimizedDPR());
   renderer.domElement.style.width = '100%';
   renderer.domElement.style.height = '100%';
@@ -9745,7 +9823,7 @@ function initLiquidChrome(container, opts = {}) {
     interactive = true
   } = opts;
 
-  const renderer = new Renderer({ antialias: true, alpha: true, dpr: getOptimizedDPR() });
+  const renderer = new Renderer({ antialias: false, alpha: true, dpr: getOptimizedDPR(), powerPreference: 'low-power' });
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
 
@@ -9918,7 +9996,7 @@ function initLineWaves(container, opts = {}) {
     ];
   }
 
-  const renderer = new Renderer({ alpha: true, premultipliedAlpha: false, dpr: getOptimizedDPR() });
+  const renderer = new Renderer({ alpha: true, premultipliedAlpha: false, dpr: getOptimizedDPR(), powerPreference: 'low-power', antialias: false });
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
 

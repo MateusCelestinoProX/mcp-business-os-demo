@@ -9,7 +9,7 @@
     "gradient": "from-blue-600/30 via-indigo-600/20 to-transparent",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-16T15:00:00.000Z",
-    "itemCount": 17
+    "itemCount": 8
   },
   {
     "id": "nova-era-da-ia",
@@ -21,7 +21,7 @@
     "gradient": "from-purple-600/30 via-violet-600/20 to-transparent",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-16T15:00:00.000Z",
-    "itemCount": 43
+    "itemCount": 0
   },
   {
     "id": "the-skeleton-method",
@@ -33,7 +33,7 @@
     "gradient": "from-amber-600/30 via-yellow-600/20 to-transparent",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-16T15:00:00.000Z",
-    "itemCount": 56
+    "itemCount": 0
   },
   {
     "id": "prompts",
@@ -45,7 +45,7 @@
     "gradient": "from-pink-600/30 via-rose-600/20 to-transparent",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-16T15:00:00.000Z",
-    "itemCount": 43
+    "itemCount": 0
   },
   {
     "id": "miko-ai",
@@ -57,7 +57,7 @@
     "gradient": "from-emerald-600/30 via-teal-600/20 to-transparent",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-16T15:00:00.000Z",
-    "itemCount": 137
+    "itemCount": 0
   },
   {
     "id": "ai-animation",
@@ -69,7 +69,7 @@
     "gradient": "from-cyan-600/30 via-blue-600/20 to-transparent",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-16T15:00:00.000Z",
-    "itemCount": 71
+    "itemCount": 0
   },
   {
     "id": "creative-studio",
@@ -81,7 +81,7 @@
     "gradient": "from-orange-600/30 via-red-600/20 to-transparent",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-16T15:00:00.000Z",
-    "itemCount": 13
+    "itemCount": 0
   },
   {
     "id": "historika-ai",
@@ -93,7 +93,7 @@
     "gradient": "from-indigo-600/30 via-purple-600/20 to-transparent",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-16T15:00:00.000Z",
-    "itemCount": 11
+    "itemCount": 0
   },
   {
     "id": "nano-banana",
@@ -105,7 +105,7 @@
     "gradient": "from-yellow-600/30 via-amber-600/20 to-transparent",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-16T15:00:00.000Z",
-    "itemCount": 7
+    "itemCount": 0
   },
   {
     "id": "sex-scalating",
@@ -117,7 +117,7 @@
     "gradient": "from-red-600/30 via-rose-600/20 to-transparent",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-16T15:00:00.000Z",
-    "itemCount": 7
+    "itemCount": 0
   },
   {
     "id": "security-sentinel",
@@ -129,6 +129,6 @@
     "gradient": "from-emerald-600/30 via-slate-600/20 to-transparent",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-16T15:00:00.000Z",
-    "itemCount": 1
+    "itemCount": 0
   }
 ]

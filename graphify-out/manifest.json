@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1796512722.4635246,
-    "seen": 1796512850.510151,
-    "ast_hash": "38b44fe348ab976dff111417a5a0f993",
+    "mtime": 1797513624.4615312,
+    "seen": 1797514408.2366982,
+    "ast_hash": "4a9ad6e7627591ab09f11a2b012d5a4d",
     "semantic_hash": ""
   },
   "package.json": {
@@ -1188,9 +1188,9 @@
     "semantic_hash": ""
   },
   "public/comunidade/js/community-shaders.js": {
-    "mtime": 1796512362.5347726,
-    "seen": 1796512850.510161,
-    "ast_hash": "f4a2c84df6637106b0645d5d3c77f801",
+    "mtime": 1797513145.322218,
+    "seen": 1797514408.236989,
+    "ast_hash": "ed5fb3dd8998dc72b31f4a6bb1ba1f08",
     "semantic_hash": ""
   },
   "public/comunidade/js/ogl.js": {

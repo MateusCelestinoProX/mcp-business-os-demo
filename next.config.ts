@@ -33,9 +33,6 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     '*': [
       'public/assets/**',
-      'public/comunidade/**',
-      'public/biblioteca/**',
-      'public/showcase/**',
       'public/photografy-contato/**',
       'graphify-out/**',
       'tests/**',
